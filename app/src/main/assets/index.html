@@ -229,7 +229,7 @@ input{font-family:inherit;}
 .med-card:active{transform:scale(.978);box-shadow:0 3px 12px rgba(0,20,50,.5), inset 0 1px 0 #fff;}
 .med-card::before{
   content:'';position:absolute;top:0;right:0;width:6px;height:100%;
-  background:linear-gradient(180deg,#7fc3ff,#2f7fe0,#7f3258ff);
+  background:linear-gradient(180deg,#7fc3ff,#2f7fe0,#1e40af);
 }
 .mc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:7px;}
 .mc-en{direction:ltr;text-align:right;font-size:14.5px;font-weight:800;color:#0b3a6b;line-height:1.35;flex:1;}
@@ -303,13 +303,12 @@ input{font-family:inherit;}
 
 <div id="dustLayer"></div>
 
-<!-- ================= الصفحة الرئيسية ================= -->
 <section id="page-home" class="page active">
   <div class="home-inner">
     <div class="logo-box" id="logoBox">
       <span class="logo-text">فارماء حاشي</span>
     </div>
-    
+
     <div class="home-center">
       <button class="capsule-btn" id="btnMeds" aria-label="أدوية">
         <div class="capsule">
@@ -332,12 +331,11 @@ input{font-family:inherit;}
   </div>
 </section>
 
-<!-- ================= صفحة قائمة الأدوية ================= -->
 <section id="page-list" class="page">
   <header class="list-header">
     <div class="hdr-row">
       <button class="back-btn" id="backFromList" aria-label="رجوع">›</button>
-      <h2 class="hdr-title">_____دليل الأدوية د/ فهد حاشي______</h2>
+      <h2 class="hdr-title">دليل الأدوية - د/ فهد حاشي</h2>
       <span class="hdr-count" id="medCount">0</span>
     </div>
     <div class="search-box">
@@ -350,7 +348,6 @@ input{font-family:inherit;}
   <div class="list-body" id="listBody"></div>
 </section>
 
-<!-- ================= صفحة التفاصيل ================= -->
 <section id="page-detail" class="page">
   <header class="list-header">
     <div class="hdr-row">
@@ -362,33 +359,27 @@ input{font-family:inherit;}
 </section>
 
 <script>
-/* ==========================================================
-   د/ فهد حاشي _دليل الأدوية 
-   ========================================================== */
-
 const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyDDHApOD7s44cck1WHqvSW28kxfm8Y_wXA",
-  authDomain: "drugs-naon.firebaseapp.com",
-  databaseURL: "https://drugs-naon-default-rtdb.firebaseio.com",
-  projectId: "drugs-naon",
-  storageBucket: "drugs-naon.firebasestorage.app",
-  messagingSenderId: "218900401165",
-  appId: "1:218900401165:web:d81af3fb92065cf6261944",
-  measurementId: "G-26PZK6QW1J"
+  apiKey: "AIzaSyBcmgEXWDIgxUy1vTQJI2182fyGWD7kdZU",
+  authDomain: "drugs-6e4f8.firebaseapp.com",
+  databaseURL: "https://drugs-6e4f8-default-rtdb.firebaseio.com",
+  projectId: "drugs-6e4f8",
+  storageBucket: "drugs-6e4f8.firebasestorage.app",
+  messagingSenderId: "421635622187",
+  appId: "1:421635622187:web:fce24a10ebf19eeb61f16e",
+  measurementId: "G-FC9VVF893P"
 };
 
 const MED_PATHS = [
-  'drugs/medicines',
   'medicines',
+  'drugs/medicines',
   'drugs',
   'medications',
-  'data',
   'items',
-  'products',
-  ''
+  'products'
 ];
 
-const DB_PATH_META = 'drugs/meta/version';
+const DB_PATH_META = 'meta/version';
 
 const LS_DATA = 'pharma_hashi_meds_v2';
 const LS_VER  = 'pharma_hashi_ver_v2';
@@ -399,7 +390,6 @@ let MEDS = [];
 let fbApi = null;
 let currentMedId = null;
 let dustTimer = null;
-let updateAvailable = false;
 let currentSource = '';
 let pendingRemoteList = null;
 let pendingRemoteSource = '';
@@ -426,16 +416,16 @@ function normalizeMed(raw, id){
   };
   return {
     id: id || g('id','key') || ('m_' + Math.random().toString(36).slice(2,9)),
-    tradeNameEn:   String(g('tradeNameEn','tradeNameEN','trade_en','nameEn','nameEN','englishName','tradeName','brandName')),
-    tradeNameAr:   String(g('tradeNameAr','tradeNameAR','trade_ar','nameAr','nameAR','arabicName','tradeNameArabic')),
-    doseEn:        String(g('doseEn','doseEN','dose_en','dose','strength','doseEnglish')),
-    doseAr:        String(g('doseAr','doseAR','dose_ar','doseArabic','strengthAr')),
-    form:          String(g('form','dosageForm','drugForm','shape','formAr')),
-    scientificName:String(g('scientificName','scientific_name','scienceName','genericName','scientific')),
-    agent:         String(g('agent','agentName','company','distributor','marketingCompany','supplier')) || 'فارماء حاشي ',
-    mechanism:     String(g('mechanism','mechanismOfAction','moa','action','mechanismAr')),
-    uses:          String(g('uses','indications','usage','use','indication')),
-    sideEffects:   String(g('sideEffects','side_effects','adverseEffects','sideEffect','adverseReactions')),
+    tradeNameEn:       String(g('tradeNameEn','tradeNameEN','trade_en','nameEn','nameEN','englishName','tradeName','brandName')),
+    tradeNameAr:       String(g('tradeNameAr','tradeNameAR','trade_ar','nameAr','nameAR','arabicName','tradeNameArabic')),
+    doseEn:            String(g('doseEn','doseEN','dose_en','dose','strength','doseEnglish')),
+    doseAr:            String(g('doseAr','doseAR','dose_ar','doseArabic','strengthAr')),
+    form:              String(g('form','dosageForm','drugForm','shape','formAr')),
+    scientificName:    String(g('scientificName','scientific_name','scienceName','genericName','scientific')),
+    agent:             String(g('agent','agentName','company','distributor','marketingCompany','supplier')) || 'فارماء حاشي',
+    mechanism:         String(g('mechanism','mechanismOfAction','moa','action','mechanismAr')),
+    uses:              String(g('uses','indications','usage','use','indication')),
+    sideEffects:       String(g('sideEffects','side_effects','adverseEffects','sideEffect','adverseReactions')),
     contraindications: String(g('contraindications','contra','contraindication','warnings','precautions'))
   };
 }
@@ -475,17 +465,14 @@ function deepFindMeds(obj, depth, pathPrefix){
 
   const direct = parseMedsNode(obj);
   if(direct.length) return { list: direct, path: pathPrefix };
-
   if(Array.isArray(obj)) return null;
 
   for(const k of Object.keys(obj)){
     const v = obj[k];
     if(!v || typeof v !== 'object') continue;
-
     if(looksLikeMed(v)){
       return { list: [normalizeMed(v, k)], path: pathPrefix + '/' + k };
     }
-
     const sub = deepFindMeds(v, depth + 1, pathPrefix + '/' + k);
     if(sub && sub.list.length) return sub;
   }
@@ -494,8 +481,8 @@ function deepFindMeds(obj, depth, pathPrefix){
 
 async function initFirebase(){
   if(fbApi) return fbApi;
-  const appMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
-  const dbMod  = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
+  const appMod = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js");
+  const dbMod  = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js");
   const app = appMod.initializeApp(FIREBASE_CONFIG);
   const db  = dbMod.getDatabase(app);
   fbApi = { db, ref: dbMod.ref, get: dbMod.get };
@@ -507,24 +494,22 @@ async function fetchMedsFromFirebase(){
 
   for(const path of MED_PATHS){
     try{
-      const target = path || '/';
-      const snap = await get(ref(db, target));
+      const snap = await get(ref(db, path));
       const val = snap.val();
-
       if(!val) continue;
 
       if(looksLikeMed(val)){
-        currentSource = target;
+        currentSource = path;
         return [normalizeMed(val, 'single_0')];
       }
 
       const list = parseMedsNode(val);
       if(list.length){
-        currentSource = target;
+        currentSource = path;
         return list;
       }
 
-      const deep = deepFindMeds(val, 0, target === '/' ? '' : '/' + target);
+      const deep = deepFindMeds(val, 0, '/' + path);
       if(deep && deep.list.length){
         currentSource = deep.path.replace(/^\//,'');
         return deep.list;
@@ -536,12 +521,11 @@ async function fetchMedsFromFirebase(){
 
 async function fetchRemoteVersion(){
   const { db, ref, get } = await initFirebase();
-  let ver = '';
   try{
     const vs = await get(ref(db, DB_PATH_META));
-    if(vs.exists()) ver = String(vs.val());
+    if(vs.exists()) return String(vs.val());
   }catch(e){}
-  return ver;
+  return '';
 }
 
 function loadLocalData(){
@@ -578,10 +562,10 @@ function showPage(name){
 }
 
 function safePushState(state){
-  try { history.pushState(state, ''); } catch(e){ /* WebView restriction */ }
+  try { history.pushState(state, ''); } catch(e){}
 }
 function safeReplaceState(state){
-  try { history.replaceState(state, ''); } catch(e){ /* WebView restriction */ }
+  try { history.replaceState(state, ''); } catch(e){}
 }
 
 function nav(name, medId, push){
@@ -651,26 +635,23 @@ function renderList(query){
     return;
   }
 
-  let arr = MEDS.slice();
-  arr.sort((a,b)=>{
+  const arr = MEDS.slice().sort((a,b)=>{
     const x = (a.tradeNameEn || a.tradeNameAr || '').toString();
     const y = (b.tradeNameEn || b.tradeNameAr || '').toString();
     return x.localeCompare(y, 'en', { sensitivity:'base' });
   });
 
-  if(q){
-    arr = arr.filter(m=>{
-      const hay = [
-        m.tradeNameEn, m.tradeNameAr, m.scientificName, m.agent,
-        m.doseEn, m.doseAr, m.form
-      ].filter(Boolean).join(' ').toLowerCase();
-      return hay.indexOf(q) !== -1;
-    });
-  }
+  const filtered = q ? arr.filter(m=>{
+    const hay = [
+      m.tradeNameEn, m.tradeNameAr, m.scientificName, m.agent,
+      m.doseEn, m.doseAr, m.form
+    ].filter(Boolean).join(' ').toLowerCase();
+    return hay.indexOf(q) !== -1;
+  }) : arr;
 
-  countEl.textContent = arr.length;
+  countEl.textContent = filtered.length;
 
-  if(!arr.length){
+  if(!filtered.length){
     body.innerHTML =
       '<div class="empty-state">' +
         '<span class="em">🔍</span>' +
@@ -679,12 +660,12 @@ function renderList(query){
     return;
   }
 
-  body.innerHTML = arr.map(m=>{
+  body.innerHTML = filtered.map(m=>{
     const en = esc(m.tradeNameEn || m.tradeNameAr || '—');
     const ar = esc(m.tradeNameAr || m.tradeNameEn || '—');
     const dEn = m.doseEn ? '<b>' + esc(m.doseEn) + '</b>' : '';
     const dAr = m.doseAr ? '<b>' + esc(m.doseAr) + '</b>' : '';
-    const agentName = esc(m.agent || 'صيدلية طوفان الأقصى الحديثة');
+    const agentName = esc(m.agent || 'فارماء حاشي');
     return '' +
       '<div class="med-card" data-id="' + esc(m.id) + '">' +
         '<div class="mc-top">' +
@@ -698,13 +679,13 @@ function renderList(query){
 }
 
 const DETAIL_SECTIONS = [
-  { key:'trade',   title:'((الاسم)) التجاري', icon:'💊', c1:'#1d4ed8', c2:'#0ea5e9' },
-  { key:'sci',     title:'(( الاسم العلمي)) ', icon:'🧪', c1:'#0f766e', c2:'#22d3ee' },
-  { key:'agent',   title:'آلُـِـِِـِِِوٌكُـُيلَ',       icon:'🏢', c1:'#6d28d9', c2:'#c084fc' },
-  { key:'mech',    title:'((آلية_العمل  )) mechanism of action',             icon:'⚙️', c1:'#b45309', c2:'#fbbf24' },
-  { key:'uses',    title:'الاستخدام))  Usas',              icon:'✅', c1:'#15803d', c2:'#4ade80' },
-  { key:'side',    title:' الاثار    الجانبية)) The side effects ',        icon:'⚠️', c1:'#b91c1c', c2:'#fb7185' },
-  { key:'contra',  title:'موانع  الاستخدام  )) Contraindications',       icon:'⛔', c1:'#4c1d95', c2:'#ec4899' }
+  { key:'trade',   title:'الاسم التجاري', icon:'💊', c1:'#1d4ed8', c2:'#0ea5e9' },
+  { key:'sci',     title:'الاسم العلمي (Scientific Name)', icon:'🧪', c1:'#0f766e', c2:'#22d3ee' },
+  { key:'agent',   title:'الوكيل / الشركة', icon:'🏢', c1:'#6d28d9', c2:'#c084fc' },
+  { key:'mech',    title:'آلية العمل (Mechanism of Action)', icon:'⚙️', c1:'#b45309', c2:'#fbbf24' },
+  { key:'uses',    title:'الاستخدامات (Uses)', icon:'✅', c1:'#15803d', c2:'#4ade80' },
+  { key:'side',    title:'الآثار الجانبية (Side Effects)', icon:'⚠️', c1:'#b91c1c', c2:'#fb7185' },
+  { key:'contra',  title:'موانع الاستخدام (Contraindications)', icon:'⛔', c1:'#4c1d95', c2:'#ec4899' }
 ];
 
 function renderDetail(medId){
@@ -732,7 +713,7 @@ function renderDetail(medId){
         : '') +
       (med.form ? '<span class="sub">الشكل الدوائي: ' + esc(med.form) + '</span>' : ''),
     sci:   esc(med.scientificName || 'غير متوفر'),
-    agent: esc(med.agent || 'فارماء حاشي '),
+    agent: esc(med.agent || 'فارماء حاشي'),
     mech:  esc(med.mechanism || 'غير متوفر'),
     uses:  esc(med.uses || 'غير متوفر'),
     side:  esc(med.sideEffects || 'غير متوفر'),
@@ -764,7 +745,7 @@ function setBar(mode, msg, msgType){
 
   if(mode === 'first'){
     title.textContent = 'تنزيل البيانات';
-    desc.textContent = 'يجب تنزيل قاعدة بيانات الأدوية لـ (فارماء حاشي) مرة واحدة لتعمل بعدها بدون إنترنت نهائياً.';
+    desc.textContent = 'يجب تنزيل قاعدة بيانات الأدوية لـ (فارماء حاشي) مرة واحدة لتعمل بعدها بدون إنترنت.';
     btnText.textContent = 'تنزيل البيانات الآن';
     btn.disabled = false;
   }else if(mode === 'update'){
@@ -814,11 +795,10 @@ async function downloadData(){
       saveLocalData(list, version, source);
       pendingRemoteList = null;
       pendingRemoteSource = '';
-      updateAvailable = false;
 
       renderList(document.getElementById('searchInput').value);
 
-      setBar('ready', '✅ تم تنزيل ' + list.length + ' دواء لصيدلية طوفان الأقصى الحديثة — يعمل الآن بدون إنترنت.', 'ok');
+      setBar('ready', '✅ تم تنزيل ' + list.length + ' دواء لـ (فارماء حاشي) — يعمل الآن بدون إنترنت.', 'ok');
 
       setTimeout(()=>{
         setBar('manual', 'البيانات محدّثة وتعمل بدون إنترنت.', 'ok');
@@ -844,22 +824,15 @@ async function checkUpdates(){
   setBar('manual', 'البيانات محفوظة على جهازك.', 'ok');
 
   try{
-    let remoteVer = '';
-    try{ remoteVer = await fetchRemoteVersion(); }catch(e){}
-
-    if(!remoteVer){
-      const list = await fetchMedsFromFirebase();
-      if(list.length){
-        pendingRemoteList   = list;
-        pendingRemoteSource = currentSource;
-        remoteVer = simpleHash(JSON.stringify(list));
+    const list = await fetchMedsFromFirebase();
+    if(list.length){
+      pendingRemoteList = list;
+      pendingRemoteSource = currentSource;
+      const remoteVer = simpleHash(JSON.stringify(list));
+      const localVer = safeGet(LS_VER) || '';
+      if(remoteVer && remoteVer !== localVer){
+        setBar('update', 'يتوفر إصدار أحدث من قاعدة البيانات.', 'warn');
       }
-    }
-
-    const localVer = safeGet(LS_VER) || '';
-    if(remoteVer && remoteVer !== localVer){
-      updateAvailable = true;
-      setBar('update', 'يتوفر إصدار أحدث من قاعدة البيانات.', 'warn');
     }
   }catch(e){}
 }
@@ -876,8 +849,8 @@ function bindEvents(){
     nav('list');
   });
 
-  document.getElementById('backFromList').addEventListener('click', ()=> history.back());
-  document.getElementById('backFromDetail').addEventListener('click', ()=> history.back());
+  document.getElementById('backFromList').addEventListener('click', ()=> nav('home'));
+  document.getElementById('backFromDetail').addEventListener('click', ()=> nav('list'));
 
   const input = document.getElementById('searchInput');
   const clearBtn = document.getElementById('clearBtn');
@@ -902,13 +875,6 @@ function bindEvents(){
   });
 
   document.getElementById('dlBtn').addEventListener('click', downloadData);
-
-  let lastTouch = 0;
-  document.addEventListener('touchend', (e)=>{
-    const now = Date.now();
-    if(now - lastTouch <= 300) e.preventDefault();
-    lastTouch = now;
-  }, { passive:false });
 }
 
 async function init(){
