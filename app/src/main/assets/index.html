@@ -3,299 +3,459 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#050b1a">
+<meta name="theme-color" content="#060d1f">
 <title>فارماء حاشي | دليل الأدوية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
+:root{
+  --bg-deep:#060d1f;
+  --bg-mid:#0c1e3a;
+  --border-subtle:rgba(125, 211, 252, 0.18);
+  --border-gold:rgba(234, 179, 8, 0.42);
+  --accent-cyan:#22d3ee;
+  --accent-teal:#14b8a6;
+  --text-main:#f1f5f9;
+  --text-muted:#94a3b8;
+  --card-light-a:#f8fafc;
+  --card-light-b:#e0f2fe;
+  --ink-dark:#090d16;
+}
+
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;min-height:100%;}
 body{
   font-family:'Tajawal',system-ui,-apple-system,sans-serif;
-  background:#050599;color:#fffaaa;overflow-x:hidden;
+  background:radial-gradient(circle at 50% 0%, #102a54 0%, var(--bg-deep) 70%);
+  color:var(--text-main);
+  overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
 }
-button{font-family:inherit;}
-input{font-family:inherit;}
-::-webkit-scrollbar{width:6px;height:6px;}
-::-webkit-scrollbar-thumb{background:#2b4f80;border-radius:8px;}
+button,input{font-family:inherit;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:rgba(15,23,42,.4);}
+::-webkit-scrollbar-thumb{background:rgba(56,189,248,.35);border-radius:999px;}
 
-.page{display:none;min-height:100vh;animation:fadeIn .35s ease;}
+.page{display:none;min-height:100vh;animation:fadeIn .3s cubic-bezier(.22,1,.36,1);}
 .page.active{display:block;}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-#dustLayer{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden;}
-.dust{position:absolute;border-radius:50%;will-change:transform,opacity;animation:fall linear forwards;filter:blur(.3px);}
+/* جزيئات ضوئية ناعمة */
+#dustLayer{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden;}
+.dust{position:absolute;border-radius:50%;will-change:transform,opacity;animation:fall linear forwards;}
 @keyframes fall{
   0%{transform:translate(0,0) scale(1);opacity:0}
-  8%{opacity:.95}
-  70%{opacity:.7}
-  100%{transform:translate(var(--dx),105vh) scale(.35);opacity:0}
+  12%{opacity:.85}
+  75%{opacity:.55}
+  100%{transform:translate(var(--dx),104vh) scale(.35);opacity:0}
 }
 
+/* ==================== الصفحة الرئيسية ==================== */
 #page-home{
+  position:relative;
   background:
-    radial-gradient(1200px 600px at 50% -10%, #005487 0%, transparent 60%),
-    radial-gradient(800px 500px at 10% 110%, #0a2a55 0%, transparent 65%),
-    linear-gradient(180deg,#050b1a 0%,#071 45%,#00578493 100%);
-  position:relative;overflow:hidden;
+    radial-gradient(900px 520px at 50% -8%, rgba(20, 184, 166, 0.22), transparent 65%),
+    radial-gradient(700px 450px at 85% 95%, rgba(59, 130, 246, 0.18), transparent 65%),
+    linear-gradient(180deg, #060d1f 0%, #09172e 55%, #061024 100%);
 }
-#page-home::after{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  background-image:
-    radial-gradient(2px 2px at 20% 30%, rgba(120,190,255,.35), transparent),
-    radial-gradient(2px 2px at 70% 60%, rgba(255,255,255,.25), transparent),
-    radial-gradient(1.5px 1.5px at 40% 80%, rgba(120,190,255,.3), transparent),
-    radial-gradient(1.5px 1.5px at 85% 20%, rgba(255,255,255,.22), transparent);
-  animation:starDrift 14s ease-in-out infinite alternate;
+#page-home::before{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:radial-gradient(rgba(148,163,184,.22) 1px, transparent 1px);
+  background-size:26px 26px;
 }
-@keyframes starDrift{from{transform:translateY(0)}to{transform:translateY(-14px)}}
 
 .home-inner{
-  position:relative;z-index:6;min-height:100vh;
-  display:flex;flex-direction:column;align-items:center;
-  padding:28px 18px 30px;
+  position:relative;z-index:5;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:24px 16px 24px;gap:18px;
 }
 
+/* شعار فارماء حاشي */
 .logo-box{
-  position:relative;padding:14px 30px;border-radius:22px;
-  background:linear-gradient(135deg, rgba(20,60,120,.55), rgba(8,20,45,.75));
-  border:1.5px solid rgba(120,190,255,.35);
-  box-shadow:0 0 24px rgba(60,150,255,.35), inset 0 0 24px rgba(80,160,255,.12);
-  animation:logoGlow 3.6s ease-in-out infinite;
-  backdrop-filter:blur(6px);
+  position:relative;
+  padding:11px 24px;
+  border-radius:20px;
+  background:linear-gradient(145deg, rgba(15, 36, 68, 0.85), rgba(8, 19, 38, 0.92));
+  border:1.5px solid rgba(45, 212, 191, 0.35);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    0 0 28px rgba(20, 184, 166, 0.16),
+    inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter:blur(10px);
+  animation:logoFloat 4.5s ease-in-out infinite;
 }
-@keyframes logoGlow{
-  0%,100%{box-shadow:0 0 22px rgba(60,150,255,.30), inset 0 0 22px rgba(80,160,255,.10);border-color:rgba(120,190,255,.30);}
-  50%{box-shadow:0 0 44px rgba(90,180,255,.60), inset 0 0 30px rgba(120,200,255,.20);border-color:rgba(180,225,255,.65);}
+@keyframes logoFloat{
+  0%,100%{transform:translateY(0);box-shadow:0 12px 32px rgba(0,0,0,.45),0 0 26px rgba(20,184,166,.16),inset 0 1px 0 rgba(255,255,255,.12);}
+  50%{transform:translateY(-3px);box-shadow:0 16px 38px rgba(0,0,0,.55),0 0 38px rgba(56,189,248,.25),inset 0 1px 0 rgba(255,255,255,.18);}
+}
+.logo-badge{display:flex;align-items:center;justify-content:center;gap:9px;}
+.logo-cross{
+  width:24px;height:24px;flex:0 0 24px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:8px;
+  background:linear-gradient(135deg, rgba(20,184,166,.22), rgba(56,189,248,.22));
+  border:1px solid rgba(94,234,212,.4);
+  color:#5eead4;
 }
 .logo-text{
   font-family:'Aref Ruqaa','Reem Kufi',serif;font-weight:700;
-  font-size:clamp(26px,7.5vw,40px);line-height:1.4;
-  background:linear-gradient(100deg,#5fb4ff,#ffffff,#3f8dff,#cfeaff,#7ec8ff,#ffffff,#5fb4ff);
-  background-size:400% 100%;
+  font-size:clamp(22px,6.5vw,34px);line-height:1.35;
+  background:linear-gradient(110deg,#ffffff 0%,#99f6e4 32%,#7dd3fc 65%,#fde68a 100%);
+  background-size:250% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:shine 5s linear infinite;
-  filter:drop-shadow(0 0 12px rgba(90,170,255,.55));
+  animation:shine 6s ease-in-out infinite alternate;
   white-space:nowrap;
 }
-@keyframes shine{0%{background-position:0% 50%}100%{background-position:400% 50%}}
+@keyframes shine{0%{background-position:0% 50%}100%{background-position:100% 50%}}
 
+/* الكبسولة الدوائية الرئيسية */
 .home-center{
   flex:1;display:flex;flex-direction:column;
   align-items:center;justify-content:center;
-  gap:22px;padding:20px 0;width:100%;max-width:520px;
+  gap:18px;width:100%;max-width:480px;
 }
 .capsule-btn{
   position:relative;background:none;border:none;padding:0;margin:0;
-  cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:20px;
-  animation:capsuleFloat 4s ease-in-out infinite;
+  cursor:pointer;display:flex;flex-direction:column;align-items:center;
+  transition:transform .22s cubic-bezier(.22,1,.36,1);
+  animation:capsuleFloat 4.2s ease-in-out infinite;
 }
-@keyframes capsuleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.capsule-btn:hover{transform:scale(1.03);}
+.capsule-btn:active .capsule{transform:rotate(-15deg) scale(.94);}
+@keyframes capsuleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
 .capsule{
-  position:relative;width:min(250px,66vw);height:min(112px,30vw);
-  border-radius:100px;display:flex;overflow:hidden;
-  transform:rotate(-16deg);
-  box-shadow:0 0 0 5px rgba(255,255,255,.05),0 18px 45px rgba(0,90,200,.55),0 0 70px rgba(70,160,255,.45);
-  animation:capsulePulse 3s ease-in-out infinite;
-  transition:transform .25s ease;
-}
-.capsule-btn:active .capsule{transform:rotate(-16deg) scale(.95);}
-@keyframes capsulePulse{
-  0%,100%{box-shadow:0 0 0 5px rgba(255,255,255,.05),0 18px 45px rgba(0,90,200,.45),0 0 60px rgba(70,160,255,.35);}
-  50%{box-shadow:0 0 0 5px rgba(255,255,255,.10),0 22px 60px rgba(0,120,255,.75),0 0 100px rgba(120,200,255,.65);}
+  position:relative;
+  width:min(230px,64vw);
+  height:min(102px,28vw);
+  border-radius:999px;
+  display:flex;overflow:hidden;
+  transform:rotate(-15deg);
+  border:2px solid rgba(255,255,255,.28);
+  box-shadow:
+    0 20px 45px rgba(2, 12, 27, 0.65),
+    0 0 45px rgba(20, 184, 166, 0.28),
+    inset 0 2px 6px rgba(255,255,255,.45);
 }
 .cap-half{flex:1;position:relative;}
-.cap-half.l{background:linear-gradient(135deg,#3d8ff0 0%,#1e5fbf 45%,#0b2f66 100%);}
-.cap-half.r{background:linear-gradient(135deg,#ffffff 0%,#dcefff 50%,#a9d4ff 100%);border-right:3px solid rgba(10,30,60,.35);}
+.cap-half.l{background:linear-gradient(145deg,#0d9488 0%,#0f766e 55%,#115e59 100%);}
+.cap-half.r{
+  background:linear-gradient(145deg,#ffffff 0%,#f0f9ff 58%,#bae6fd 100%);
+  border-right:2px solid rgba(15, 23, 42, 0.16);
+}
+.cap-half::before{
+  content:'';position:absolute;top:12%;left:14%;right:14%;height:26%;
+  border-radius:999px;
+  background:linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0));
+  pointer-events:none;
+}
 .cap-half::after{
   content:'';position:absolute;inset:0;
-  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 62%);
-  transform:translateX(-130%);animation:capShine 3.6s ease-in-out infinite;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.5) 48%,transparent 64%);
+  transform:translateX(-135%);animation:capShine 4s ease-in-out infinite;
 }
-@keyframes capShine{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+@keyframes capShine{0%,60%{transform:translateX(-135%)}100%{transform:translateX(135%)}}
+
 .capsule-label{
   position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
   font-family:'Reem Kufi','Tajawal',sans-serif;font-weight:700;
-  font-size:clamp(24px,7vw,34px);color:#ffccfffa;
-  text-shadow:0 3px 14px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.9),0 0 22px rgb(0,80,180,.9);
-  letter-spacing:1px;pointer-events:none;z-index:3;
+  font-size:clamp(20px,6vw,28px);
+  color:#0f172a;
+  background:rgba(255,255,255,.9);
+  padding:2px 14px;border-radius:999px;
+  box-shadow:0 4px 16px rgba(0,0,0,.25), 0 0 0 2px rgba(20,184,166,.35);
+  pointer-events:none;z-index:3;
 }
-.hint{margin:0;font-size:14px;color:#8fb6e4;letter-spacing:.3px;animation:hintBlink 2.6s ease-in-out infinite;}
-@keyframes hintBlink{0%,100%{opacity:.55}50%{opacity:1}}
+.hint{
+  margin:0;font-size:12.5px;color:#cbd5e1;
+  background:rgba(15,33,62,.65);border:1px solid rgba(148,163,184,.18);
+  padding:5px 13px;border-radius:999px;
+  backdrop-filter:blur(6px);
+}
 
+/* صندوق تنزيل/تحديث البيانات: يظهر فقط في الدخول الأول أو عند توفر تحديث */
 .data-bar{
-  width:100%;max-width:520px;
-  background:linear-gradient(135deg,rgba(15,45,90,.85),rgba(8,20,42,.9));
-  border:1.5px solid rgba(212,175,55,.45);border-radius:20px;padding:14px;
+  width:100%;max-width:480px;
+  background:linear-gradient(145deg,rgba(15,33,62,.9),rgba(8,18,36,.95));
+  border:1.5px solid var(--border-gold);
+  border-radius:20px;padding:14px;
   text-align:center;
-  box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 0 24px rgba(80,160,255,.08);
-  backdrop-filter:blur(8px);transition:opacity .3s ease,transform .3s ease;
+  box-shadow:0 14px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.1);
+  backdrop-filter:blur(12px);
+  transition:opacity .28s ease, transform .28s ease;
 }
 .data-bar.hidden{display:none;}
-.data-bar.is-manual{border-color:rgba(120,190,255,.45);}
-.data-bar.is-manual .title{color:#8fd0ff;}
-.data-bar .title{font-size:15px;font-weight:700;color:#ffd977;margin-bottom:6px;}
-.data-bar .desc{font-size:12.5px;color:#a8c6e8;line-height:1.7;margin-bottom:12px;}
+.data-bar.is-update{border-color:rgba(45, 212, 191, 0.45);}
+.data-bar.is-update .title{color:#5eead4;}
+.data-bar .title{font-size:14px;font-weight:800;color:#fde047;margin-bottom:5px;display:flex;align-items:center;justify-content:center;gap:6px;}
+.data-bar .desc{font-size:12px;color:var(--text-muted);line-height:1.65;margin-bottom:11px;}
 .dl-btn{
-  width:100%;border:none;border-radius:14px;padding:13px 16px;
-  font-size:16px;font-weight:800;color:#04182e;
-  background:linear-gradient(135deg,#ffe9a3,#d4af37 45%,#b8912b 70%,#ffe9a3);
-  background-size:200% 200%;animation:goldFlow 3.5s ease infinite;
-  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;
-  box-shadow:0 6px 20px rgba(212,175,55,.4);transition:transform .15s ease;
+  width:100%;border:none;border-radius:13px;padding:11px 14px;
+  font-size:14px;font-weight:800;color:#061326;
+  background:linear-gradient(135deg,#fde68a 0%,#eab308 55%,#ca8a04 100%);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 8px 22px rgba(234,179,8,.28);
+  transition:transform .15s ease, filter .2s ease;
 }
-.dl-btn:active{transform:scale(.97);}
-.dl-btn:disabled{opacity:.6;animation:none;}
-@keyframes goldFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.data-status{margin-top:10px;font-size:12.5px;color:#8fb6e4;min-height:18px;line-height:1.6;}
-.data-status.err{color:#ff9c9c;}
-.data-status.ok{color:#8ff0b0;}
-.data-status.warn{color:#ffd977;}
+.data-bar.is-update .dl-btn{
+  background:linear-gradient(135deg,#99f6e4 0%,#14b8a6 60%,#0d9488 100%);
+  box-shadow:0 8px 22px rgba(20,184,166,.28);
+}
+.dl-btn:hover{filter:brightness(1.04);}
+.dl-btn:active{transform:scale(.975);}
+.dl-btn:disabled{opacity:.65;cursor:default;}
 
+.data-status{margin-top:8px;font-size:12px;color:#94a3b8;min-height:16px;line-height:1.55;font-weight:500;}
+.data-status.err{color:#fca5a5;}
+.data-status.ok{color:#6ee7b7;}
+.data-status.warn{color:#fde047;}
+
+/* ==================== الهيدر والبحث ==================== */
 .list-header{
-  position:sticky;top:0;z-index:50;padding:12px 14px 14px;
-  background:linear-gradient(180deg,#071228 0%,#071228 72%,rgba(7,18,40,.88) 100%);
-  backdrop-filter:blur(14px);
-  border-bottom:1px solid rgba(212,175,55,.30);
-  box-shadow:0 8px 26px rgba(0,0,0,.5);
+  position:sticky;top:0;z-index:50;
+  padding:10px 12px 12px;
+  background:linear-gradient(180deg, rgba(6,13,31,.96) 0%, rgba(9,23,46,.93) 100%);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(125, 211, 252, 0.16);
+  box-shadow:0 10px 28px rgba(0,0,0,.45);
 }
-.hdr-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.hdr-row{display:flex;align-items:center;gap:9px;margin-bottom:10px;}
 .back-btn{
-  width:40px;height:40px;flex:0 0 40px;border-radius:13px;
-  border:1.5px solid rgba(212,175,55,.55);
-  background:linear-gradient(135deg,rgba(212,175,55,.22),rgba(212,175,55,.06));
-  color:#ffd977;font-size:24px;line-height:1;
+  width:36px;height:36px;flex:0 0 36px;border-radius:11px;
+  border:1px solid rgba(125,211,252,.28);
+  background:linear-gradient(145deg,rgba(30,58,138,.45),rgba(15,23,42,.8));
+  color:#e0f2fe;
   display:flex;align-items:center;justify-content:center;
-  cursor:pointer;padding-bottom:3px;
-  transition:transform .15s ease,background .2s;
+  cursor:pointer;
+  transition:transform .15s ease, border-color .2s, background .2s;
 }
-.back-btn:active{transform:scale(.92);background:rgba(212,175,55,.35);}
+.back-btn svg{width:17px;height:17px;}
+.back-btn:hover{border-color:#22d3ee;background:rgba(34,211,238,.15);}
+.back-btn:active{transform:scale(.92);}
+
 .hdr-title{
   margin:0;flex:1;
   font-family:'Reem Kufi','Tajawal',sans-serif;
-  font-size:19px;font-weight:700;
-  background:linear-gradient(100deg,#8fd0ff,#ffffff,#5fa8ff,#8fd0ff);
-  background-size:300% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:shine 5s linear infinite;
+  font-size:16px;font-weight:700;
+  color:#f8fafc;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .hdr-count{
-  font-size:12px;color:#0a1a33;font-weight:800;
-  background:linear-gradient(135deg,#ffe9a3,#d4af37);
-  padding:4px 11px;border-radius:20px;white-space:nowrap;
+  font-size:11.5px;color:#061326;font-weight:800;
+  background:linear-gradient(135deg,#5eead4,#22d3ee);
+  padding:3px 10px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 2px 10px rgba(34,211,238,.25);
 }
 
 .search-box{
-  position:relative;display:flex;align-items:center;gap:9px;
-  border-radius:20px;padding:0 14px;height:54px;
-  border:3px solid transparent;
-  background:
-    linear-gradient(#ffffff,#ffffff) padding-box,
-    linear-gradient(135deg,#fff3c4,#d4af37,#8a6d1f,#ffe9a3,#d4af37,#fff3c4) border-box;
-  box-shadow:0 0 0 4px rgba(212,175,55,.10), 0 8px 24px rgba(0,0,0,.45);
-  transition:box-shadow .25s ease;
+  position:relative;display:flex;align-items:center;gap:8px;
+  border-radius:15px;padding:0 12px;height:46px;
+  background:#ffffff;
+  border:2px solid #bae6fd;
+  box-shadow:0 6px 20px rgba(0,0,0,.35);
+  transition:border-color .2s ease, box-shadow .2s ease;
 }
-.search-box:focus-within{box-shadow:0 0 0 5px rgba(212,175,55,.22), 0 8px 30px rgba(212,175,55,.30);}
-.search-box svg{flex:0 0 20px;width:20px;height:20px;stroke:#b8912b;fill:none;stroke-width:2.2;stroke-linecap:round;}
+.search-box:focus-within{
+  border-color:#14b8a6;
+  box-shadow:0 0 0 4px rgba(20,184,166,.22), 0 8px 24px rgba(0,0,0,.4);
+}
+.search-box svg{flex:0 0 18px;width:18px;height:18px;stroke:#0d9488;fill:none;stroke-width:2.2;stroke-linecap:round;}
 .search-box input{
   flex:1;border:none;outline:none;background:transparent;
-  font-size:15px;color:#0a2b4d;font-weight:600;min-width:0;
+  font-size:13.5px;color:#0f172a;font-weight:600;min-width:0;
 }
-.search-box input::placeholder{color:#96a9bd;font-weight:500;font-size:13.5px;}
+.search-box input::placeholder{color:#64748b;font-weight:500;font-size:12px;}
 .clear-btn{
-  border:none;background:#eef4fa;color:#7b8ea3;
-  width:26px;height:26px;border-radius:50%;
-  font-size:13px;cursor:pointer;display:none;
+  border:none;background:#f1f5f9;color:#475569;
+  width:24px;height:24px;border-radius:50%;
+  font-size:12px;font-weight:700;cursor:pointer;display:none;
   align-items:center;justify-content:center;line-height:1;
-  flex:0 0 26px;
+  flex:0 0 24px;
 }
 .clear-btn.show{display:flex;}
 
-.list-body{padding:14px 12px 40px;}
+/* ==================== قائمة الأدوية ==================== */
+.list-body{padding:12px 11px 56px;max-width:720px;margin:0 auto;}
+
 .med-card{
   position:relative;
-  background:linear-gradient(135deg,#e6f3ff 0%,#f8fcff 48%,#cfe6ff 100%);
-  border:1px solid #9fcdf5;border-radius:18px;padding:13px 15px;
-  margin-bottom:12px;color:#082a4c;
-  box-shadow:0 7px 20px rgba(0,20,50,.42), inset 0 1px 0 #fff;
+  background:linear-gradient(145deg, var(--card-light-a) 0%, var(--card-light-b) 100%);
+  border:1px solid #bae6fd;
+  border-radius:16px;
+  padding:12px 14px 11px 12px;
+  margin-bottom:10px;
+  color:#0f172a;
+  box-shadow:0 7px 20px rgba(2, 12, 27, 0.42);
   cursor:pointer;overflow:hidden;
-  transition:transform .15s ease, box-shadow .2s ease;
-  animation:cardIn .3s ease both;
+  transition:transform .16s ease, box-shadow .2s ease, border-color .2s ease;
+  animation:cardIn .26s ease both;
 }
-@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.med-card:active{transform:scale(.978);box-shadow:0 3px 12px rgba(0,20,50,.5), inset 0 1px 0 #fff;}
+@keyframes cardIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.med-card:hover{
+  transform:translateY(-2px);
+  border-color:#38bdf8;
+}
+.med-card:active{transform:scale(.982);}
 .med-card::before{
-  content:'';position:absolute;top:0;right:0;width:6px;height:100%;
-  background:linear-gradient(180deg,#7fc3ff,#2f7fe0,#1e40af);
+  content:'';position:absolute;top:0;right:0;width:5px;height:100%;
+  background:linear-gradient(180deg,#14b8a6 0%,#0284c7 55%,#1e3a8a 100%);
 }
-.mc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:7px;}
-.mc-en{direction:ltr;text-align:right;font-size:14.5px;font-weight:800;color:#0b3a6b;line-height:1.35;flex:1;}
-.mc-ar{text-align:left;font-size:14.5px;font-weight:800;color:#0b3a6b;line-height:1.35;flex:1;}
+
+.mc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;}
+.mc-en{
+  direction:ltr;text-align:right;
+  font-size:13.5px;font-weight:800;color:#0f172a;line-height:1.35;flex:1;
+}
+.mc-ar{
+  text-align:left;
+  font-size:13.5px;font-weight:800;color:#0f172a;line-height:1.35;flex:1;
+}
 .mc-en b,.mc-ar b{
-  display:inline-block;background:linear-gradient(135deg,#2f7fe0,#0b3a6b);
-  color:#fff;font-size:11.5px;font-weight:700;
-  padding:2px 8px;border-radius:20px;
+  display:inline-block;
+  background:linear-gradient(135deg,#0d9488,#0369a1);
+  color:#ffffff;font-size:10.5px;font-weight:700;
+  padding:1.5px 7px;border-radius:999px;
   margin-inline-start:5px;vertical-align:middle;direction:ltr;
 }
+
+.mc-meta-row{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;
+  padding:5px 4px 3px;
+  border-top:1px dashed #93c5fd;
+}
 .mc-sci{
-  font-size:12.5px;color:#2c5c8f;font-weight:600;
-  text-align:center;padding:5px 0 3px;
-  border-top:1px dashed #a9cde9;direction:ltr;
+  font-size:12px;color:#0369a1;font-weight:700;
+  direction:ltr;
+}
+.mc-form{
+  font-size:10.5px;color:#0f766e;font-weight:800;
+  background:rgba(20,184,166,.14);
+  border:1px solid rgba(15,118,110,.28);
+  padding:1px 8px;border-radius:999px;
+  direction:ltr;
 }
 .mc-agent{
-  font-size:11.5px;color:#4b7396;font-weight:600;text-align:center;
-  display:flex;align-items:center;justify-content:center;gap:5px;
+  font-size:11px;color:#475569;font-weight:700;
+  text-align:center;margin-top:2px;
+  display:flex;align-items:center;justify-content:center;gap:4px;
 }
-.mc-agent::before{content:'🏢';font-size:11px;}
+.mc-agent svg{width:12px;height:12px;stroke:#0d9488;fill:none;stroke-width:2.2;flex:0 0 12px;}
 
-.empty-state{text-align:center;padding:60px 20px;color:#6f8fb3;}
-.empty-state .em{font-size:52px;display:block;margin-bottom:14px;opacity:.7;}
-.empty-state p{margin:0;font-size:15px;line-height:1.8;}
+.empty-state{
+  text-align:center;padding:48px 18px;color:#94a3b8;
+  background:rgba(15,33,62,.45);border:1px dashed rgba(148,163,184,.22);
+  border-radius:18px;margin-top:8px;
+}
+.empty-state .em{
+  width:46px;height:46px;margin:0 auto 12px;border-radius:14px;
+  background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.25);
+  color:#22d3ee;display:flex;align-items:center;justify-content:center;
+}
+.empty-state p{margin:0;font-size:13.5px;line-height:1.75;color:#cbd5e1;}
 
+/* زر عائم صغير للعودة إلى أعلى القائمة */
+.scroll-top-btn{
+  position:fixed;
+  bottom:18px;
+  left:16px;
+  z-index:45;
+  width:40px;
+  height:40px;
+  border-radius:999px;
+  border:1.5px solid rgba(94, 234, 212, 0.55);
+  background:linear-gradient(145deg, #0a3642 0%, #0f766e 100%);
+  color:#ffffff;
+  box-shadow:0 8px 20px rgba(2, 12, 27, 0.55), 0 0 16px rgba(20, 184, 166, 0.25);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(10px);
+  transition:opacity .22s ease, transform .22s ease, filter .18s ease;
+}
+.scroll-top-btn.show{
+  opacity:1;
+  pointer-events:auto;
+  transform:translateY(0);
+}
+.scroll-top-btn:hover{filter:brightness(1.08);}
+.scroll-top-btn:active{transform:scale(.92);}
+.scroll-top-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ==================== صفحة تفاصيل الدواء ==================== */
+/* هوية دوائية عميقة مريحة للعين مع لمسات فيروزية طبية وأيقونات بيضاء هادئة وحروف سوداء */
 .detail-card{
-  position:relative;border-radius:20px;padding:15px 16px;
-  margin-bottom:14px;overflow:hidden;
-  border:1px solid rgba(255,255,255,.20);
-  box-shadow:0 10px 28px rgba(0,0,0,.42);
-  background:linear-gradient(120deg, var(--c1) 0%, var(--c2) 50%, var(--c1) 100%);
-  background-size:300% 300%;
-  animation:cardFlow 8s ease-in-out infinite, cardIn .35s ease both;
+  position:relative;
+  border-radius:17px;
+  padding:12px 13px;
+  margin-bottom:11px;
+  overflow:hidden;
+  border:1.5px solid rgba(20, 184, 166, 0.42);
+  box-shadow:0 9px 22px rgba(2, 12, 27, 0.48), 0 0 18px rgba(20, 184, 166, 0.12);
+  background:linear-gradient(135deg, #072530 0%, #0a3642 56%, #0f766e 100%);
+  animation:cardIn .28s ease both;
 }
-@keyframes cardFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.detail-card::after{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);
-  background-size:250% 100%;animation:sweep 6s linear infinite;
+.detail-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg, transparent, #14b8a6, #5eead4, transparent);
 }
-@keyframes sweep{0%{background-position:200% 0}100%{background-position:-100% 0}}
-.dc-head{display:flex;align-items:center;gap:9px;margin-bottom:9px;position:relative;z-index:2;}
+
+.dc-head{display:flex;align-items:center;gap:9px;margin-bottom:8px;position:relative;z-index:2;}
 .dc-icon{
-  width:32px;height:32px;flex:0 0 32px;border-radius:10px;
-  background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.30);
+  width:28px;height:28px;flex:0 0 28px;border-radius:9px;
+  background:rgba(20, 184, 166, 0.24);
+  border:1px solid rgba(255, 255, 255, 0.45);
+  color:rgba(255, 255, 255, 0.92);
   display:flex;align-items:center;justify-content:center;
-  font-size:16px;backdrop-filter:blur(4px);
 }
+.dc-icon svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;}
+
+/* عنوان فرعي متناغم مع الخلفية الفيروزية العميقة بدون صندوق إضافي */
 .dc-title{
   font-family:'Reem Kufi','Tajawal',sans-serif;
-  font-size:15px;font-weight:700;color:#fff;
-  text-shadow:0 2px 8px rgba(0,0,0,.45);letter-spacing:.2px;
+  font-size:13.5px;font-weight:700;
+  color:#e6fffb;
+  letter-spacing:.15px;
+  line-height:1.45;
 }
+
 .dc-body{
-  position:relative;z-index:2;font-size:14px;line-height:1.95;
-  color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.40);
+  position:relative;z-index:2;
+  font-size:13px;line-height:1.8;
+  color:var(--ink-dark);
+  font-weight:600;
+  background:linear-gradient(145deg, #f8fafc 0%, #f0fdfa 100%);
+  border:1px solid rgba(20, 184, 166, 0.45);
+  border-radius:12px;
+  padding:9px 11px;
   white-space:pre-line;word-break:break-word;
 }
-.dc-body .en-line{direction:ltr;text-align:right;display:block;font-weight:800;font-size:15px;}
-.dc-body .ar-line{display:block;font-weight:800;font-size:15px;}
-.dc-body .sub{display:block;font-size:12.5px;opacity:.92;margin-top:2px;}
+.dc-body .en-line{
+  direction:ltr;text-align:right;display:block;
+  font-weight:800;font-size:13.5px;color:var(--ink-dark);
+}
+.dc-body .ar-line{
+  display:block;font-weight:800;font-size:13.5px;
+  color:var(--ink-dark);margin-top:4px;
+}
+.dc-body .sub{
+  display:inline-block;margin-top:7px;font-size:11.5px;font-weight:700;
+  color:var(--ink-dark);
+  background:rgba(20, 184, 166, 0.16);
+  border:1px solid rgba(15, 118, 110, 0.35);
+  padding:2px 9px;border-radius:999px;
+}
 .pill{
-  display:inline-block;background:rgba(255,255,255,.24);
-  border:1px solid rgba(255,255,255,.35);border-radius:20px;
-  padding:2px 11px;font-size:12.5px;font-weight:700;
-  margin-inline-start:6px;direction:ltr;
+  display:inline-block;
+  background:rgba(20, 184, 166, 0.2);
+  border:1px solid rgba(15, 118, 110, 0.45);
+  color:var(--ink-dark);
+  border-radius:999px;
+  padding:1px 8px;font-size:11px;font-weight:800;
+  margin-inline-start:5px;direction:ltr;
 }
 </style>
 </head>
@@ -303,10 +463,18 @@ input{font-family:inherit;}
 
 <div id="dustLayer"></div>
 
+<!-- الصفحة الرئيسية -->
 <section id="page-home" class="page active">
   <div class="home-inner">
     <div class="logo-box" id="logoBox">
-      <span class="logo-text">فارماء حاشي</span>
+      <div class="logo-badge">
+        <span class="logo-cross" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </span>
+        <span class="logo-text">فارماء حاشي</span>
+      </div>
     </div>
 
     <div class="home-center">
@@ -317,41 +485,57 @@ input{font-family:inherit;}
           <span class="capsule-label">أدوية</span>
         </div>
       </button>
-      <p class="hint">اضغط على الكبسولة للدخول إلى دليل الأدوية</p>
+      <p class="hint">اضغط على الكبسولة لفتح دليل الأدوية</p>
     </div>
 
-    <div class="data-bar" id="dataBar">
+    <div class="data-bar hidden" id="dataBar">
       <div class="title" id="barTitle">تنزيل البيانات</div>
       <div class="desc" id="barDesc">يجب تنزيل قاعدة بيانات الأدوية لـ (فارماء حاشي) مرة واحدة لتعمل بعدها بدون إنترنت.</div>
       <button class="dl-btn" id="dlBtn">
-        <span>⬇</span><span id="dlBtnText">تنزيل البيانات الآن</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+        </svg>
+        <span id="dlBtnText">تنزيل البيانات الآن</span>
       </button>
       <div class="data-status" id="dataStatus"></div>
     </div>
   </div>
 </section>
 
+<!-- صفحة قائمة الأدوية -->
 <section id="page-list" class="page">
   <header class="list-header">
     <div class="hdr-row">
-      <button class="back-btn" id="backFromList" aria-label="رجوع">›</button>
+      <button class="back-btn" id="backFromList" aria-label="رجوع">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
       <h2 class="hdr-title">دليل الأدوية - د/ فهد حاشي</h2>
       <span class="hdr-count" id="medCount">0</span>
     </div>
     <div class="search-box">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
       <input id="searchInput" type="search" autocomplete="off" spellcheck="false"
-             placeholder="اكتب أول حرف… الاسم العلمي / التجاري / الوكيل">
+             placeholder="ابحث بالاسم العلمي أو التجاري أو الوكيل…">
       <button class="clear-btn" id="clearBtn" aria-label="مسح">✕</button>
     </div>
   </header>
   <div class="list-body" id="listBody"></div>
+  <button class="scroll-top-btn" id="scrollTopBtn" aria-label="العودة إلى الأعلى" title="العودة إلى الأعلى">
+    <svg viewBox="0 0 24 24"><path d="M12 19V5m0 0l-6 6m6-6l6 6"/></svg>
+  </button>
 </section>
 
+<!-- صفحة تفاصيل الدواء -->
 <section id="page-detail" class="page">
   <header class="list-header">
     <div class="hdr-row">
-      <button class="back-btn" id="backFromDetail" aria-label="رجوع">›</button>
+      <button class="back-btn" id="backFromDetail" aria-label="رجوع">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
       <h2 class="hdr-title" id="detailTitle">تفاصيل الدواء</h2>
     </div>
   </header>
@@ -553,11 +737,19 @@ function saveLocalData(list, version, source){
   }
 }
 
+function updateScrollTopVisibility(){
+  const btn = document.getElementById('scrollTopBtn');
+  const isListActive = document.getElementById('page-list').classList.contains('active');
+  if(!btn) return;
+  btn.classList.toggle('show', isListActive && window.scrollY > 240);
+}
+
 function showPage(name){
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   const el = document.getElementById('page-' + name);
   if(el) el.classList.add('active');
   window.scrollTo(0,0);
+  updateScrollTopVisibility();
   if(name === 'home') startDust(); else stopDust();
 }
 
@@ -587,6 +779,8 @@ window.addEventListener('popstate', (e)=>{
   else showPage('home');
 });
 
+window.addEventListener('scroll', updateScrollTopVisibility, { passive: true });
+
 function spawnDust(){
   const layer = document.getElementById('dustLayer');
   const logo  = document.getElementById('logoBox');
@@ -594,31 +788,32 @@ function spawnDust(){
   const r = logo.getBoundingClientRect();
   const p = document.createElement('div');
   p.className = 'dust';
-  const size = 2 + Math.random() * 4.5;
-  const blue = Math.random() > 0.42;
+  const size = 2 + Math.random() * 3.4;
+  const teal = Math.random() > 0.45;
   p.style.width  = size + 'px';
   p.style.height = size + 'px';
   p.style.left   = (r.left + Math.random() * r.width) + 'px';
-  p.style.top    = (r.bottom - 6) + 'px';
-  p.style.setProperty('--dx', (Math.random() * 220 - 110).toFixed(1) + 'px');
-  p.style.animationDuration = (2.6 + Math.random() * 3.2).toFixed(2) + 's';
-  if(blue){
-    const c = Math.random() > .5 ? '90,170,255' : '140,205,255';
-    p.style.background = 'radial-gradient(circle at 35% 35%, rgba(255,255,255,.95), rgba(' + c + ',.95) 60%, rgba(' + c + ',0) 100%)';
-    p.style.boxShadow  = '0 0 8px rgba(' + c + ',.95), 0 0 16px rgba(' + c + ',.55)';
+  p.style.top    = (r.bottom - 4) + 'px';
+  p.style.setProperty('--dx', (Math.random() * 180 - 90).toFixed(1) + 'px');
+  p.style.animationDuration = (3 + Math.random() * 3).toFixed(2) + 's';
+  if(teal){
+    p.style.background = 'radial-gradient(circle, rgba(255,255,255,.95), rgba(45,212,191,.85) 65%, transparent 100%)';
+    p.style.boxShadow  = '0 0 8px rgba(45,212,191,.7)';
   }else{
-    p.style.background = 'radial-gradient(circle at 35% 35%, #ffffff, rgba(230,244,255,.95) 60%, rgba(200,230,255,0) 100%)';
-    p.style.boxShadow  = '0 0 8px rgba(255,255,255,.95), 0 0 18px rgba(180,220,255,.6)';
+    p.style.background = 'radial-gradient(circle, #ffffff, rgba(125,211,252,.85) 65%, transparent 100%)';
+    p.style.boxShadow  = '0 0 8px rgba(125,211,252,.7)';
   }
   layer.appendChild(p);
   setTimeout(()=>{ p.remove(); }, 6500);
 }
 function startDust(){
   if(dustTimer) return;
-  for(let i=0;i<8;i++) setTimeout(spawnDust, i*140);
-  dustTimer = setInterval(spawnDust, 95);
+  for(let i=0;i<6;i++) setTimeout(spawnDust, i*160);
+  dustTimer = setInterval(spawnDust, 130);
 }
 function stopDust(){ if(dustTimer){ clearInterval(dustTimer); dustTimer = null; } }
+
+const BUILDING_SVG = '<svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h2m2 0h2M9 14h2m2 0h2M10 21v-4h4v4"/></svg>';
 
 function renderList(query){
   const body = document.getElementById('listBody');
@@ -629,8 +824,8 @@ function renderList(query){
     countEl.textContent = '0';
     body.innerHTML =
       '<div class="empty-state">' +
-        '<span class="em">📦</span>' +
-        '<p>لا توجد بيانات أدوية محمّلة.<br>ارجع للصفحة الرئيسية واضغط «تنزيل البيانات».</p>' +
+        '<div class="em"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg></div>' +
+        '<p>لا توجد بيانات أدوية محمّلة حالياً.<br>ارجع للصفحة الرئيسية لتنزيل البيانات.</p>' +
       '</div>';
     return;
   }
@@ -654,7 +849,7 @@ function renderList(query){
   if(!filtered.length){
     body.innerHTML =
       '<div class="empty-state">' +
-        '<span class="em">🔍</span>' +
+        '<div class="em"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg></div>' +
         '<p>لا توجد نتائج مطابقة لبحثك.</p>' +
       '</div>';
     return;
@@ -666,26 +861,42 @@ function renderList(query){
     const dEn = m.doseEn ? '<b>' + esc(m.doseEn) + '</b>' : '';
     const dAr = m.doseAr ? '<b>' + esc(m.doseAr) + '</b>' : '';
     const agentName = esc(m.agent || 'فارماء حاشي');
+    const hasMeta = Boolean(m.scientificName || m.form);
     return '' +
       '<div class="med-card" data-id="' + esc(m.id) + '">' +
         '<div class="mc-top">' +
           '<div class="mc-en">' + en + dEn + '</div>' +
           '<div class="mc-ar">' + ar + dAr + '</div>' +
         '</div>' +
-        (m.scientificName ? '<div class="mc-sci">' + esc(m.scientificName) + '</div>' : '') +
-        '<div class="mc-agent">' + agentName + '</div>' +
+        (hasMeta
+          ? '<div class="mc-meta-row">' +
+              (m.scientificName ? '<span class="mc-sci">' + esc(m.scientificName) + '</span>' : '') +
+              (m.form ? '<span class="mc-form">' + esc(m.form) + '</span>' : '') +
+            '</div>'
+          : '') +
+        '<div class="mc-agent">' + BUILDING_SVG + '<span>' + agentName + '</span></div>' +
       '</div>';
   }).join('');
 }
 
+const ICONS = {
+  pill: '<svg viewBox="0 0 24 24"><path d="M10.5 20.5l10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="M8.5 8.5l7 7"/></svg>',
+  flask: '<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.5L5.2 18.2A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-2.8L14 9.5V3"/><path d="M7.5 14h9"/></svg>',
+  building: '<svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h2m2 0h2M9 14h2m2 0h2"/></svg>',
+  gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+  check: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/></svg>',
+  warn: '<svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4m0 4h.01"/></svg>',
+  ban: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.64 5.64l12.72 12.72"/></svg>'
+};
+
 const DETAIL_SECTIONS = [
-  { key:'trade',   title:'الاسم التجاري', icon:'💊', c1:'#1d4ed8', c2:'#0ea5e9' },
-  { key:'sci',     title:'الاسم العلمي (Scientific Name)', icon:'🧪', c1:'#0f766e', c2:'#22d3ee' },
-  { key:'agent',   title:'الوكيل / الشركة', icon:'🏢', c1:'#6d28d9', c2:'#c084fc' },
-  { key:'mech',    title:'آلية العمل (Mechanism of Action)', icon:'⚙️', c1:'#b45309', c2:'#fbbf24' },
-  { key:'uses',    title:'الاستخدامات (Uses)', icon:'✅', c1:'#15803d', c2:'#4ade80' },
-  { key:'side',    title:'الآثار الجانبية (Side Effects)', icon:'⚠️', c1:'#b91c1c', c2:'#fb7185' },
-  { key:'contra',  title:'موانع الاستخدام (Contraindications)', icon:'⛔', c1:'#4c1d95', c2:'#ec4899' }
+  { key:'trade',   title:'الاسم التجاري', icon:ICONS.pill },
+  { key:'sci',     title:'الاسم العلمي (Scientific Name)', icon:ICONS.flask },
+  { key:'agent',   title:'الوكيل / الشركة', icon:ICONS.building },
+  { key:'mech',    title:'آلية العمل (Mechanism of Action)', icon:ICONS.gear },
+  { key:'uses',    title:'الاستخدامات (Uses)', icon:ICONS.check },
+  { key:'side',    title:'الآثار الجانبية (Side Effects)', icon:ICONS.warn },
+  { key:'contra',  title:'موانع الاستخدام (Contraindications)', icon:ICONS.ban }
 ];
 
 function renderDetail(medId){
@@ -695,7 +906,7 @@ function renderDetail(medId){
 
   if(!med){
     titleEl.textContent = 'تفاصيل الدواء';
-    body.innerHTML = '<div class="empty-state"><span class="em">❓</span><p>لم يتم العثور على الدواء.</p></div>';
+    body.innerHTML = '<div class="empty-state"><p>لم يتم العثور على الدواء.</p></div>';
     return;
   }
 
@@ -721,7 +932,7 @@ function renderDetail(medId){
   };
 
   body.innerHTML = DETAIL_SECTIONS.map(s =>
-    '<div class="detail-card" style="--c1:' + s.c1 + ';--c2:' + s.c2 + ';">' +
+    '<div class="detail-card">' +
       '<div class="dc-head">' +
         '<div class="dc-icon">' + s.icon + '</div>' +
         '<div class="dc-title">' + s.title + '</div>' +
@@ -741,7 +952,7 @@ function setBar(mode, msg, msgType){
 
   if(mode === 'hidden'){ bar.classList.add('hidden'); return; }
   bar.classList.remove('hidden');
-  bar.classList.toggle('is-manual', mode === 'manual');
+  bar.classList.toggle('is-update', mode === 'update');
 
   if(mode === 'first'){
     title.textContent = 'تنزيل البيانات';
@@ -749,14 +960,9 @@ function setBar(mode, msg, msgType){
     btnText.textContent = 'تنزيل البيانات الآن';
     btn.disabled = false;
   }else if(mode === 'update'){
-    title.textContent = '✨ توجد بيانات جديدة';
-    desc.textContent = 'تمت إضافة أو تعديل أدوية في القاعدة. اضغط تحديث لتنزيلها.';
-    btnText.textContent = '🔄 تحديث البيانات';
-    btn.disabled = false;
-  }else if(mode === 'manual'){
     title.textContent = 'تحديث البيانات';
-    desc.textContent = 'قاعدة الأدوية محفوظة على جهازك وتعمل بدون إنترنت.';
-    btnText.textContent = '🔄 تحديث البيانات الآن';
+    desc.textContent = 'يتوفر تحديث جديد لقاعدة بيانات الأدوية. اضغط لتنزيل التحديث.';
+    btnText.textContent = 'تحديث البيانات الآن';
     btn.disabled = false;
   }else if(mode === 'loading'){
     btnText.textContent = 'جارٍ التنزيل…';
@@ -773,6 +979,11 @@ function setBar(mode, msg, msgType){
 }
 
 async function downloadData(){
+  if(typeof navigator !== 'undefined' && navigator.onLine === false){
+    setBar(MEDS.length ? 'update' : 'first', 'أنت في وضع عدم الاتصال بالإنترنت حالياً.', 'warn');
+    return;
+  }
+
   setBar('loading', 'جارٍ البحث عن الأدوية في Firebase…');
 
   try{
@@ -798,17 +1009,17 @@ async function downloadData(){
 
       renderList(document.getElementById('searchInput').value);
 
-      setBar('ready', '✅ تم تنزيل ' + list.length + ' دواء لـ (فارماء حاشي) — يعمل الآن بدون إنترنت.', 'ok');
+      setBar('ready', 'تم تنزيل ' + list.length + ' دواء بنجاح.', 'ok');
 
       setTimeout(()=>{
-        setBar('manual', 'البيانات محدّثة وتعمل بدون إنترنت.', 'ok');
-      }, 2600);
+        setBar('hidden');
+      }, 1500);
       return;
     }
 
-    setBar('first', '❌ لم يتم العثور على أدوية في قاعدة البيانات.', 'err');
+    setBar(MEDS.length ? 'update' : 'first', 'لم يتم العثور على أدوية في قاعدة البيانات.', 'err');
   }catch(err){
-    setBar('first', '⚠️ تعذّر الاتصال بقاعدة البيانات. تحقق من الإنترنت ثم أعد المحاولة.', 'err');
+    setBar(MEDS.length ? 'update' : 'first', 'تعذّر الاتصال مؤقتاً. يمكنك متابعة التصفح من البيانات المحفوظة.', 'warn');
   }
 }
 
@@ -816,12 +1027,16 @@ async function checkUpdates(){
   const hasLocal = loadLocalData();
   if(!hasLocal){
     renderList('');
-    setBar('first', 'لم يتم تنزيل البيانات بعد.', '');
+    setBar('first', 'مرحباً بك — اضغط لتنزيل قاعدة الأدوية لأول مرة.', '');
     return;
   }
 
   renderList('');
-  setBar('manual', 'البيانات محفوظة على جهازك.', 'ok');
+  setBar('hidden');
+
+  if(typeof navigator !== 'undefined' && navigator.onLine === false){
+    return;
+  }
 
   try{
     const list = await fetchMedsFromFirebase();
@@ -842,7 +1057,6 @@ function bindEvents(){
     if(!MEDS.length){
       if(!loadLocalData()){
         setBar('first', 'الرجاء تنزيل البيانات أولاً.', 'err');
-        window.scrollTo({ top: document.body.scrollHeight, behavior:'smooth' });
         return;
       }
     }
@@ -851,6 +1065,13 @@ function bindEvents(){
 
   document.getElementById('backFromList').addEventListener('click', ()=> nav('home'));
   document.getElementById('backFromDetail').addEventListener('click', ()=> nav('list'));
+
+  const scrollTopBtn = document.getElementById('scrollTopBtn');
+  if(scrollTopBtn){
+    scrollTopBtn.addEventListener('click', ()=>{
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
 
   const input = document.getElementById('searchInput');
   const clearBtn = document.getElementById('clearBtn');
@@ -875,6 +1096,12 @@ function bindEvents(){
   });
 
   document.getElementById('dlBtn').addEventListener('click', downloadData);
+
+  window.addEventListener('online', ()=>{
+    if(MEDS.length){
+      checkUpdates();
+    }
+  });
 }
 
 async function init(){
