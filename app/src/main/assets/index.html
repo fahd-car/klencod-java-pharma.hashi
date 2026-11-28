@@ -32,7 +32,7 @@ body{
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
 }
-button,input{font-family:inherit;}
+button,input,a{font-family:inherit;}
 ::-webkit-scrollbar{width:5px;height:5px;}
 ::-webkit-scrollbar-track{background:rgba(15,23,42,.4);}
 ::-webkit-scrollbar-thumb{background:rgba(56,189,248,.35);border-radius:999px;}
@@ -220,7 +220,7 @@ button,input{font-family:inherit;}
   border-bottom:1px solid rgba(125, 211, 252, 0.16);
   box-shadow:0 10px 28px rgba(0,0,0,.45);
 }
-.hdr-row{display:flex;align-items:center;gap:9px;margin-bottom:10px;}
+.hdr-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
 .back-btn{
   width:36px;height:36px;flex:0 0 36px;border-radius:11px;
   border:1px solid rgba(125,211,252,.28);
@@ -233,6 +233,60 @@ button,input{font-family:inherit;}
 .back-btn svg{width:17px;height:17px;}
 .back-btn:hover{border-color:#22d3ee;background:rgba(34,211,238,.15);}
 .back-btn:active{transform:scale(.92);}
+
+/* أيقونة الهوية المزدوجة في هيدر القائمة */
+.brand-badge{
+  flex:1;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:4px 10px;
+  border-radius:12px;
+  background:linear-gradient(135deg, rgba(10, 54, 66, 0.85), rgba(15, 118, 110, 0.35));
+  border:1px solid rgba(94, 234, 212, 0.35);
+}
+.brand-badge-icon{
+  width:26px;height:26px;flex:0 0 26px;border-radius:8px;
+  background:rgba(20, 184, 166, 0.25);
+  border:1px solid rgba(255, 255, 255, 0.35);
+  color:#ffffff;
+  display:flex;align-items:center;justify-content:center;
+}
+.brand-badge-icon svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;}
+.brand-badge-texts{
+  display:flex;flex-direction:column;line-height:1.18;min-width:0;
+}
+.brand-en{
+  font-family:'Reem Kufi','Tajawal',sans-serif;
+  font-size:12.5px;font-weight:700;
+  color:#ffffff;direction:ltr;text-align:right;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.brand-ar{
+  font-size:11px;font-weight:800;
+  color:#99f6e4;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* زر رابط التيلجرام بجانب الأيقونة */
+.tg-btn{
+  flex:0 0 auto;
+  height:36px;
+  padding:0 10px;
+  border-radius:11px;
+  border:1px solid rgba(56, 189, 248, 0.42);
+  background:linear-gradient(135deg, rgba(2, 132, 199, 0.35), rgba(13, 148, 136, 0.35));
+  color:#e0f2fe;
+  text-decoration:none;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  font-size:11.5px;font-weight:800;
+  white-space:nowrap;
+  transition:transform .15s ease, border-color .2s, filter .2s;
+}
+.tg-btn:hover{border-color:#22d3ee;filter:brightness(1.1);}
+.tg-btn:active{transform:scale(.94);}
+.tg-btn svg{width:15px;height:15px;fill:currentColor;flex:0 0 15px;}
 
 .hdr-title{
   margin:0;flex:1;
@@ -505,6 +559,23 @@ button,input{font-family:inherit;}
           <path d="M9 18l6-6-6-6"/>
         </svg>
       </button>
+
+      <div class="brand-badge" aria-label="Pharma-Hashi فارماء-حاشي">
+        <span class="brand-badge-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M10.5 20.5l10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="M8.5 8.5l7 7"/></svg>
+        </span>
+        <div class="brand-badge-texts">
+          <span class="brand-en">Pharma-Hashi</span>
+          <span class="brand-ar">فارماء-حاشي</span>
+        </div>
+      </div>
+
+      <a class="tg-btn" href="https://t.me/pharm590" target="_blank" rel="noopener noreferrer" aria-label="تيليجرام">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21.944 4.668a1.5 1.5 0 0 0-1.62-.255L3.35 11.01a1.5 1.5 0 0 0 .12 2.84l4.12 1.33 1.57 5.02a1.5 1.5 0 0 0 2.57.58l2.31-2.54 4.27 3.13a1.5 1.5 0 0 0 2.36-.92l2.6-13.5a1.5 1.5 0 0 0-.61-1.57zM9.45 14.37l8.58-5.72-6.64 7.34-.25 3.12-1.26-4.04-2.83-.91 2.4-.77z"/>
+        </svg>
+        <span>تيليجرام</span>
+      </a>
     </div>
     <div class="search-box">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
