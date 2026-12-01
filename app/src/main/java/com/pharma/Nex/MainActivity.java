@@ -1,4 +1,4 @@
-package com.pharma.hashi;
+package com.PharmaNex;
 
 import android.app.Activity;
 import android.os.Bundle;
