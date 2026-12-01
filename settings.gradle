@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "pharmahashi"
+rootProject.name = "pharmaNex"
 include ":app"
