@@ -3,1193 +3,858 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#060d1f">
-<title>فارماء حاشي | دليل الأدوية</title>
+<meta name="theme-color" content="#0a1628">
+<title>PharmaNex | دليل الأدوية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg-deep:#060d1f;
-  --bg-mid:#0c1e3a;
-  --border-subtle:rgba(125, 211, 252, 0.18);
-  --border-gold:rgba(234, 179, 8, 0.42);
-  --accent-cyan:#22d3ee;
-  --accent-teal:#14b8a6;
-  --text-main:#f1f5f9;
-  --text-muted:#94a3b8;
-  --card-light-a:#f8fafc;
-  --card-light-b:#e0f2fe;
-  --ink-dark:#090d16;
-}
-
+:root{--bg-deep:#0a1628;--accent:#14b8a6;--card-bg-1:#f8fafc;--card-bg-2:#e0f2fe;--ink:#0f172a;}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;min-height:100%;}
-body{
-  font-family:'Tajawal',system-ui,-apple-system,sans-serif;
-  background:radial-gradient(circle at 50% 0%, #102a54 0%, var(--bg-deep) 70%);
-  color:var(--text-main);
-  overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
-}
-button,input,a{font-family:inherit;}
-::-webkit-scrollbar{width:5px;height:5px;}
-::-webkit-scrollbar-track{background:rgba(15,23,42,.4);}
-::-webkit-scrollbar-thumb{background:rgba(56,189,248,.35);border-radius:999px;}
+body{font-family:'Tajawal',system-ui,sans-serif;background:radial-gradient(circle at 50% 0%,#102a54 0%,#0a1628 70%);color:#f1f5f9;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
 
-.page{display:none;min-height:100vh;animation:fadeIn .3s cubic-bezier(.22,1,.36,1);}
-.page.active{display:block;}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
-/* جزيئات ضوئية ناعمة */
-#dustLayer{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden;}
-.dust{position:absolute;border-radius:50%;will-change:transform,opacity;animation:fall linear forwards;}
-@keyframes fall{
-  0%{transform:translate(0,0) scale(1);opacity:0}
-  12%{opacity:.85}
-  75%{opacity:.55}
-  100%{transform:translate(var(--dx),104vh) scale(.35);opacity:0}
-}
-
-/* ==================== الصفحة الرئيسية ==================== */
-#page-home{
-  position:relative;
-  background:
-    radial-gradient(900px 520px at 50% -8%, rgba(20, 184, 166, 0.22), transparent 65%),
-    radial-gradient(700px 450px at 85% 95%, rgba(59, 130, 246, 0.18), transparent 65%),
-    linear-gradient(180deg, #060d1f 0%, #09172e 55%, #061024 100%);
-}
-#page-home::before{
-  content:'';position:absolute;inset:0;pointer-events:none;opacity:.35;
-  background-image:radial-gradient(rgba(148,163,184,.22) 1px, transparent 1px);
-  background-size:26px 26px;
-}
-
-.home-inner{
-  position:relative;z-index:5;min-height:100vh;
-  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
-  padding:24px 16px 24px;gap:18px;
-}
-
-/* شعار فارماء حاشي */
-.logo-box{
-  position:relative;
-  padding:11px 24px;
-  border-radius:20px;
-  background:linear-gradient(145deg, rgba(15, 36, 68, 0.85), rgba(8, 19, 38, 0.92));
-  border:1.5px solid rgba(45, 212, 191, 0.35);
-  box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.45),
-    0 0 28px rgba(20, 184, 166, 0.16),
-    inset 0 1px 0 rgba(255,255,255,.12);
-  backdrop-filter:blur(10px);
-  animation:logoFloat 4.5s ease-in-out infinite;
-}
-@keyframes logoFloat{
-  0%,100%{transform:translateY(0);box-shadow:0 12px 32px rgba(0,0,0,.45),0 0 26px rgba(20,184,166,.16),inset 0 1px 0 rgba(255,255,255,.12);}
-  50%{transform:translateY(-3px);box-shadow:0 16px 38px rgba(0,0,0,.55),0 0 38px rgba(56,189,248,.25),inset 0 1px 0 rgba(255,255,255,.18);}
-}
-.logo-badge{display:flex;align-items:center;justify-content:center;gap:9px;}
-.logo-cross{
-  width:24px;height:24px;flex:0 0 24px;
-  display:flex;align-items:center;justify-content:center;
-  border-radius:8px;
-  background:linear-gradient(135deg, rgba(20,184,166,.22), rgba(56,189,248,.22));
-  border:1px solid rgba(94,234,212,.4);
-  color:#5eead4;
-}
-.logo-text{
-  font-family:'Aref Ruqaa','Reem Kufi',serif;font-weight:700;
-  font-size:clamp(22px,6.5vw,34px);line-height:1.35;
-  background:linear-gradient(110deg,#ffffff 0%,#99f6e4 32%,#7dd3fc 65%,#fde68a 100%);
-  background-size:250% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:shine 6s ease-in-out infinite alternate;
-  white-space:nowrap;
-}
-@keyframes shine{0%{background-position:0% 50%}100%{background-position:100% 50%}}
-
-/* الكبسولة الدوائية الرئيسية */
-.home-center{
-  flex:1;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  gap:18px;width:100%;max-width:480px;
-}
-.capsule-btn{
-  position:relative;background:none;border:none;padding:0;margin:0;
-  cursor:pointer;display:flex;flex-direction:column;align-items:center;
-  transition:transform .22s cubic-bezier(.22,1,.36,1);
-  animation:capsuleFloat 4.2s ease-in-out infinite;
-}
-.capsule-btn:hover{transform:scale(1.03);}
-.capsule-btn:active .capsule{transform:rotate(-15deg) scale(.94);}
-@keyframes capsuleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-
-.capsule{
-  position:relative;
-  width:min(230px,64vw);
-  height:min(102px,28vw);
-  border-radius:999px;
-  display:flex;overflow:hidden;
-  transform:rotate(-15deg);
-  border:2px solid rgba(255,255,255,.28);
-  box-shadow:
-    0 20px 45px rgba(2, 12, 27, 0.65),
-    0 0 45px rgba(20, 184, 166, 0.28),
-    inset 0 2px 6px rgba(255,255,255,.45);
-}
+/* ===== Home ===== */
+.home-wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:26px 20px 24px;gap:16px;}
+.brand-logo{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 28px;border-radius:20px;background:linear-gradient(145deg,rgba(15,36,68,.85),rgba(8,19,38,.92));border:1.5px solid rgba(45,212,191,.35);box-shadow:0 12px 32px rgba(0,0,0,.45),0 0 28px rgba(20,184,166,.16);animation:logoFloat 4.5s ease-in-out infinite;}
+@keyframes logoFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-3px);}}
+.brand-cross{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,rgba(20,184,166,.25),rgba(56,189,248,.25));border:1px solid rgba(94,234,212,.5);color:#5eead4;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;line-height:1;}
+.brand-text{font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:clamp(22px,6vw,32px);background:linear-gradient(110deg,#fff,#99f6e4 40%,#7dd3fc 70%,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.5px;}
+.home-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;}
+.capsule-btn{background:none;border:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:transform .22s cubic-bezier(.22,1,.36,1);animation:capsuleFloat 4.2s ease-in-out infinite;will-change:transform;}
+@keyframes capsuleFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.capsule-btn:active{transform:scale(.95);}
+.capsule{position:relative;width:min(220px,62vw);height:min(100px,28vw);border-radius:999px;display:flex;overflow:hidden;transform:rotate(-15deg);border:2px solid rgba(255,255,255,.28);box-shadow:0 20px 45px rgba(2,12,27,.65),0 0 45px rgba(20,184,166,.28),inset 0 2px 6px rgba(255,255,255,.4);transition:transform .22s;}
 .cap-half{flex:1;position:relative;}
-.cap-half.l{background:linear-gradient(145deg,#0d9488 0%,#0f766e 55%,#115e59 100%);}
-.cap-half.r{
-  background:linear-gradient(145deg,#ffffff 0%,#f0f9ff 58%,#bae6fd 100%);
-  border-right:2px solid rgba(15, 23, 42, 0.16);
-}
-.cap-half::before{
-  content:'';position:absolute;top:12%;left:14%;right:14%;height:26%;
-  border-radius:999px;
-  background:linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0));
-  pointer-events:none;
-}
-.cap-half::after{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.5) 48%,transparent 64%);
-  transform:translateX(-135%);animation:capShine 4s ease-in-out infinite;
-}
+.cap-half.l{background:linear-gradient(145deg,#0d9488,#0f766e,#115e59);}
+.cap-half.r{background:linear-gradient(145deg,#fff,#f0f9ff 58%,#bae6fd);border-right:2px solid rgba(15,23,42,.16);}
+.cap-half::before{content:'';position:absolute;top:12%;left:14%;right:14%;height:26%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));}
+.cap-half::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.5) 48%,transparent 64%);transform:translateX(-135%);animation:capShine 4s ease-in-out infinite;}
 @keyframes capShine{0%,60%{transform:translateX(-135%)}100%{transform:translateX(135%)}}
+.capsule-label{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:clamp(19px,5.2vw,25px);color:#0f172a;background:rgba(255,255,255,.92);padding:3px 16px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.25),0 0 0 2px rgba(20,184,166,.35);z-index:3;}
+.body-btn{background:linear-gradient(145deg,rgba(15,36,68,.88),rgba(8,19,38,.94));border:1.5px solid rgba(45,212,191,.35);border-radius:22px;padding:16px 46px 18px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.4),0 0 26px rgba(20,184,166,.15);transition:transform .2s,border-color .2s;}
+.body-btn:hover{border-color:rgba(94,234,212,.6);}
+.body-btn:active{transform:scale(.95);}
+.body-icon{width:60px;height:68px;display:flex;align-items:center;justify-content:center;color:#5eead4;filter:drop-shadow(0 0 10px rgba(94,234,212,.45));}
+.body-icon svg{width:100%;height:100%;}
+.body-btn .btn-label{font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:20px;color:#e0f2fe;letter-spacing:.5px;}
 
-.capsule-label{
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  font-family:'Reem Kufi','Tajawal',sans-serif;font-weight:700;
-  font-size:clamp(20px,6vw,28px);
-  color:#0f172a;
-  background:rgba(255,255,255,.9);
-  padding:2px 14px;border-radius:999px;
-  box-shadow:0 4px 16px rgba(0,0,0,.25), 0 0 0 2px rgba(20,184,166,.35);
-  pointer-events:none;z-index:3;
-}
-.hint{
-  margin:0;font-size:12.5px;color:#cbd5e1;
-  background:rgba(15,33,62,.65);border:1px solid rgba(148,163,184,.18);
-  padding:5px 13px;border-radius:999px;
-  backdrop-filter:blur(6px);
-}
-
-/* صندوق تنزيل/تحديث البيانات: يظهر فقط في الدخول الأول أو عند توفر تحديث */
-.data-bar{
-  width:100%;max-width:480px;
-  background:linear-gradient(145deg,rgba(15,33,62,.9),rgba(8,18,36,.95));
-  border:1.5px solid var(--border-gold);
-  border-radius:20px;padding:14px;
-  text-align:center;
-  box-shadow:0 14px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.1);
-  backdrop-filter:blur(12px);
-  transition:opacity .28s ease, transform .28s ease;
-}
-.data-bar.hidden{display:none;}
-.data-bar.is-update{border-color:rgba(45, 212, 191, 0.45);}
-.data-bar.is-update .title{color:#5eead4;}
-.data-bar .title{font-size:14px;font-weight:800;color:#fde047;margin-bottom:5px;display:flex;align-items:center;justify-content:center;gap:6px;}
-.data-bar .desc{font-size:12px;color:var(--text-muted);line-height:1.65;margin-bottom:11px;}
-.dl-btn{
-  width:100%;border:none;border-radius:13px;padding:11px 14px;
-  font-size:14px;font-weight:800;color:#061326;
-  background:linear-gradient(135deg,#fde68a 0%,#eab308 55%,#ca8a04 100%);
-  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
-  box-shadow:0 8px 22px rgba(234,179,8,.28);
-  transition:transform .15s ease, filter .2s ease;
-}
-.data-bar.is-update .dl-btn{
-  background:linear-gradient(135deg,#99f6e4 0%,#14b8a6 60%,#0d9488 100%);
-  box-shadow:0 8px 22px rgba(20,184,166,.28);
-}
-.dl-btn:hover{filter:brightness(1.04);}
-.dl-btn:active{transform:scale(.975);}
-.dl-btn:disabled{opacity:.65;cursor:default;}
-
-.data-status{margin-top:8px;font-size:12px;color:#94a3b8;min-height:16px;line-height:1.55;font-weight:500;}
-.data-status.err{color:#fca5a5;}
-.data-status.ok{color:#6ee7b7;}
-.data-status.warn{color:#fde047;}
-
-/* ==================== الهيدر والبحث ==================== */
-.list-header{
-  position:sticky;top:0;z-index:50;
-  padding:10px 12px 12px;
-  background:linear-gradient(180deg, rgba(6,13,31,.96) 0%, rgba(9,23,46,.93) 100%);
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid rgba(125, 211, 252, 0.16);
-  box-shadow:0 10px 28px rgba(0,0,0,.45);
-}
-.hdr-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
-.back-btn{
-  width:36px;height:36px;flex:0 0 36px;border-radius:11px;
-  border:1px solid rgba(125,211,252,.28);
-  background:linear-gradient(145deg,rgba(30,58,138,.45),rgba(15,23,42,.8));
-  color:#e0f2fe;
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;
-  transition:transform .15s ease, border-color .2s, background .2s;
-}
-.back-btn svg{width:17px;height:17px;}
-.back-btn:hover{border-color:#22d3ee;background:rgba(34,211,238,.15);}
-.back-btn:active{transform:scale(.92);}
-
-/* أيقونة الهوية المزدوجة في هيدر القائمة */
-.brand-badge{
-  flex:1;
-  min-width:0;
-  display:flex;
-  align-items:center;
-  gap:8px;
-  padding:4px 10px;
-  border-radius:12px;
-  background:linear-gradient(135deg, rgba(10, 54, 66, 0.85), rgba(15, 118, 110, 0.35));
-  border:1px solid rgba(94, 234, 212, 0.35);
-}
-.brand-badge-icon{
-  width:26px;height:26px;flex:0 0 26px;border-radius:8px;
-  background:rgba(20, 184, 166, 0.25);
-  border:1px solid rgba(255, 255, 255, 0.35);
-  color:#ffffff;
-  display:flex;align-items:center;justify-content:center;
-}
-.brand-badge-icon svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;}
-.brand-badge-texts{
-  display:flex;flex-direction:column;line-height:1.18;min-width:0;
-}
-.brand-en{
-  font-family:'Reem Kufi','Tajawal',sans-serif;
-  font-size:12.5px;font-weight:700;
-  color:#ffffff;direction:ltr;text-align:right;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.brand-ar{
-  font-size:11px;font-weight:800;
-  color:#99f6e4;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-
-/* زر رابط التيلجرام بجانب الأيقونة */
+/* ===== Telegram button ===== */
 .tg-btn{
-  flex:0 0 auto;
-  height:36px;
-  padding:0 10px;
-  border-radius:11px;
-  border:1px solid rgba(56, 189, 248, 0.42);
-  background:linear-gradient(135deg, rgba(2, 132, 199, 0.35), rgba(13, 148, 136, 0.35));
-  color:#e0f2fe;
-  text-decoration:none;
-  display:flex;align-items:center;justify-content:center;gap:5px;
-  font-size:11.5px;font-weight:800;
-  white-space:nowrap;
-  transition:transform .15s ease, border-color .2s, filter .2s;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 20px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(2,132,199,.32),rgba(13,148,136,.32));
+  border:1.5px solid rgba(56,189,248,.48);
+  color:#e0f2fe;text-decoration:none;
+  font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:13px;
+  box-shadow:0 8px 22px rgba(2,132,199,.22);
+  transition:transform .15s,border-color .2s,filter .2s;
+  will-change:transform;
 }
-.tg-btn:hover{border-color:#22d3ee;filter:brightness(1.1);}
-.tg-btn:active{transform:scale(.94);}
-.tg-btn svg{width:15px;height:15px;fill:currentColor;flex:0 0 15px;}
+.tg-btn:hover{border-color:#22d3ee;filter:brightness(1.08);}
+.tg-btn:active{transform:scale(.95);}
+.tg-btn svg{width:17px;height:17px;fill:currentColor;flex:0 0 17px;}
 
-.hdr-title{
-  margin:0;flex:1;
-  font-family:'Reem Kufi','Tajawal',sans-serif;
-  font-size:16px;font-weight:700;
-  color:#f8fafc;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+/* ===== Cache badge ===== */
+.cache-info{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-size:10.5px;color:#64748b;letter-spacing:.3px;
 }
+.cache-chip{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 11px;border-radius:999px;
+  font-size:10.5px;font-weight:700;
+}
+.cache-chip.offline-ok{background:rgba(16,185,129,.16);border:1px solid rgba(52,211,153,.45);color:#6ee7b7;}
+.cache-chip.offline-empty{background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.3);color:#94a3b8;}
+.cache-chip svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2.5;}
 
-.search-box{
-  position:relative;display:flex;align-items:center;gap:8px;
-  border-radius:15px;padding:0 12px;height:46px;
-  background:#ffffff;
-  border:2px solid #bae6fd;
-  box-shadow:0 6px 20px rgba(0,0,0,.35);
-  transition:border-color .2s ease, box-shadow .2s ease;
-}
-.search-box:focus-within{
-  border-color:#14b8a6;
-  box-shadow:0 0 0 4px rgba(20,184,166,.22), 0 8px 24px rgba(0,0,0,.4);
-}
+/* ===== Page header ===== */
+.page-header{position:sticky;top:0;z-index:50;padding:12px 14px;background:linear-gradient(180deg,rgba(10,22,40,.98),rgba(15,36,56,.94));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(125,211,252,.14);box-shadow:0 8px 24px rgba(0,0,0,.4);}
+.hdr-top{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.hdr-back{width:36px;height:36px;border-radius:11px;border:1px solid rgba(125,211,252,.3);background:linear-gradient(145deg,rgba(30,58,138,.45),rgba(15,23,42,.8));color:#e0f2fe;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:0 0 36px;transition:transform .15s,border-color .2s;}
+.hdr-back:hover{border-color:#22d3ee;}
+.hdr-back:active{transform:scale(.92);}
+.hdr-back svg{width:17px;height:17px;}
+.hdr-dl{width:36px;height:36px;border-radius:11px;border:1px solid rgba(234,179,8,.55);background:linear-gradient(145deg,rgba(234,179,8,.28),rgba(202,138,4,.38));color:#fef3c7;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:0 0 36px;transition:transform .15s,border-color .2s,filter .2s;}
+.hdr-dl:hover{border-color:#eab308;filter:brightness(1.1);}
+.hdr-dl:active{transform:scale(.92);}
+.hdr-dl:disabled{opacity:.55;cursor:not-allowed;filter:none;}
+.hdr-dl svg{width:16px;height:16px;}
+.hdr-dl.has-data{border-color:rgba(52,211,153,.6);background:linear-gradient(145deg,rgba(16,185,129,.3),rgba(5,150,105,.4));color:#a7f3d0;}
+.hdr-dl.loading svg{animation:spin 1s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.hdr-title{flex:1;margin:0;font-family:'Reem Kufi',sans-serif;font-size:16px;font-weight:700;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.breadcrumb{font-size:11.5px;color:#94a3b8;padding:0 4px 6px;font-weight:500;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.search-box{display:flex;align-items:center;gap:8px;border-radius:14px;padding:0 12px;height:44px;background:#fff;border:2px solid #bae6fd;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:border-color .2s,box-shadow .2s;}
+.search-box:focus-within{border-color:#14b8a6;box-shadow:0 0 0 4px rgba(20,184,166,.22);}
 .search-box svg{flex:0 0 18px;width:18px;height:18px;stroke:#0d9488;fill:none;stroke-width:2.2;stroke-linecap:round;}
-.search-box input{
-  flex:1;border:none;outline:none;background:transparent;
-  font-size:13.5px;color:#0f172a;font-weight:600;min-width:0;
-}
+.search-box input{flex:1;border:none;outline:none;background:transparent;font-size:13.5px;color:#0f172a;font-weight:600;min-width:0;font-family:inherit;}
 .search-box input::placeholder{color:#64748b;font-weight:500;font-size:12px;}
-.clear-btn{
-  border:none;background:#f1f5f9;color:#475569;
-  width:24px;height:24px;border-radius:50%;
-  font-size:12px;font-weight:700;cursor:pointer;display:none;
-  align-items:center;justify-content:center;line-height:1;
-  flex:0 0 24px;
-}
-.clear-btn.show{display:flex;}
+.search-box .clear-btn{border:none;background:#f1f5f9;color:#475569;width:24px;height:24px;border-radius:50%;font-size:12px;font-weight:700;cursor:pointer;display:none;align-items:center;justify-content:center;flex:0 0 24px;line-height:1;}
+.search-box .clear-btn.show{display:flex;}
 
-/* ==================== قائمة الأدوية ==================== */
-.list-body{padding:12px 11px 56px;max-width:720px;margin:0 auto;}
-
-.med-card{
-  position:relative;
-  background:linear-gradient(145deg, var(--card-light-a) 0%, var(--card-light-b) 100%);
-  border:1px solid #bae6fd;
-  border-radius:16px;
-  padding:12px 14px 11px 12px;
-  margin-bottom:10px;
-  color:#0f172a;
-  box-shadow:0 7px 20px rgba(2, 12, 27, 0.42);
-  cursor:pointer;overflow:hidden;
-  transition:transform .16s ease, box-shadow .2s ease, border-color .2s ease;
-  animation:cardIn .26s ease both;
-}
-@keyframes cardIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-.med-card:hover{
-  transform:translateY(-2px);
-  border-color:#38bdf8;
-}
+/* ===== Content ===== */
+.content{padding:12px 12px 60px;max-width:720px;margin:0 auto;animation:fadeIn .15s ease;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.content.no-anim{animation:none;}
+.med-card,.grid-card,.detail-card{contain:content;}
+.med-card{position:relative;background:linear-gradient(145deg,var(--card-bg-1),var(--card-bg-2));border:1px solid #bae6fd;border-radius:16px;padding:13px 15px 12px 15px;margin-bottom:11px;color:#0f172a;box-shadow:0 7px 20px rgba(2,12,27,.42);cursor:pointer;overflow:hidden;transition:transform .16s,box-shadow .2s,border-color .2s;}
+.med-card:hover{border-color:#38bdf8;}
 .med-card:active{transform:scale(.982);}
-.med-card::before{
-  content:'';position:absolute;top:0;right:0;width:5px;height:100%;
-  background:linear-gradient(180deg,#14b8a6 0%,#0284c7 55%,#1e3a8a 100%);
-}
-
-.mc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;}
-.mc-en{
-  direction:ltr;text-align:right;
-  font-size:13.5px;font-weight:800;color:#0f172a;line-height:1.35;flex:1;
-}
-.mc-ar{
-  text-align:left;
-  font-size:13.5px;font-weight:800;color:#0f172a;line-height:1.35;flex:1;
-}
-.mc-en b,.mc-ar b{
-  display:inline-block;
-  background:linear-gradient(135deg,#0d9488,#0369a1);
-  color:#ffffff;font-size:10.5px;font-weight:700;
-  padding:1.5px 7px;border-radius:999px;
-  margin-inline-start:5px;vertical-align:middle;direction:ltr;
-}
-
-.mc-meta-row{
-  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;
-  padding:5px 4px 3px;
-  border-top:1px dashed #93c5fd;
-}
-.mc-sci{
-  font-size:12px;color:#0369a1;font-weight:700;
-  direction:ltr;
-}
-.mc-form{
-  font-size:10.5px;color:#0f766e;font-weight:800;
-  background:rgba(20,184,166,.14);
-  border:1px solid rgba(15,118,110,.28);
-  padding:1px 8px;border-radius:999px;
-  direction:ltr;
-}
-.mc-agent{
-  font-size:11px;color:#475569;font-weight:700;
-  text-align:center;margin-top:2px;
-  display:flex;align-items:center;justify-content:center;gap:4px;
-}
-.mc-agent svg{width:12px;height:12px;stroke:#0d9488;fill:none;stroke-width:2.2;flex:0 0 12px;}
-
-.empty-state{
-  text-align:center;padding:48px 18px;color:#94a3b8;
-  background:rgba(15,33,62,.45);border:1px dashed rgba(148,163,184,.22);
-  border-radius:18px;margin-top:8px;
-}
-.empty-state .em{
-  width:46px;height:46px;margin:0 auto 12px;border-radius:14px;
-  background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.25);
-  color:#22d3ee;display:flex;align-items:center;justify-content:center;
-}
-.empty-state p{margin:0;font-size:13.5px;line-height:1.75;color:#cbd5e1;}
-
-/* زر عائم صغير للعودة إلى أعلى القائمة */
-.scroll-top-btn{
-  position:fixed;
-  bottom:18px;
-  left:16px;
-  z-index:45;
-  width:40px;
-  height:40px;
-  border-radius:999px;
-  border:1.5px solid rgba(94, 234, 212, 0.55);
-  background:linear-gradient(145deg, #0a3642 0%, #0f766e 100%);
-  color:#ffffff;
-  box-shadow:0 8px 20px rgba(2, 12, 27, 0.55), 0 0 16px rgba(20, 184, 166, 0.25);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  opacity:0;
-  pointer-events:none;
-  transform:translateY(10px);
-  transition:opacity .22s ease, transform .22s ease, filter .18s ease;
-}
-.scroll-top-btn.show{
-  opacity:1;
-  pointer-events:auto;
-  transform:translateY(0);
-}
-.scroll-top-btn:hover{filter:brightness(1.08);}
-.scroll-top-btn:active{transform:scale(.92);}
-.scroll-top-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
-
-/* ==================== صفحة تفاصيل الدواء ==================== */
-/* هوية دوائية عميقة مريحة للعين مع لمسات فيروزية طبية وأيقونات بيضاء هادئة وحروف سوداء */
-.detail-card{
-  position:relative;
-  border-radius:17px;
-  padding:12px 13px;
-  margin-bottom:11px;
-  overflow:hidden;
-  border:1.5px solid rgba(20, 184, 166, 0.42);
-  box-shadow:0 9px 22px rgba(2, 12, 27, 0.48), 0 0 18px rgba(20, 184, 166, 0.12);
-  background:linear-gradient(135deg, #072530 0%, #0a3642 56%, #0f766e 100%);
-  animation:cardIn .28s ease both;
-}
-.detail-card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg, transparent, #14b8a6, #5eead4, transparent);
-}
-
-.dc-head{display:flex;align-items:center;gap:9px;margin-bottom:8px;position:relative;z-index:2;}
-.dc-icon{
-  width:28px;height:28px;flex:0 0 28px;border-radius:9px;
-  background:rgba(20, 184, 166, 0.24);
-  border:1px solid rgba(255, 255, 255, 0.45);
-  color:rgba(255, 255, 255, 0.92);
-  display:flex;align-items:center;justify-content:center;
-}
-.dc-icon svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;}
-
-/* عنوان فرعي متناغم مع الخلفية الفيروزية العميقة بدون صندوق إضافي */
-.dc-title{
-  font-family:'Reem Kufi','Tajawal',sans-serif;
-  font-size:13.5px;font-weight:700;
-  color:#e6fffb;
-  letter-spacing:.15px;
-  line-height:1.45;
-}
-
-.dc-body{
-  position:relative;z-index:2;
-  font-size:13px;line-height:1.8;
-  color:var(--ink-dark);
-  font-weight:600;
-  background:linear-gradient(145deg, #f8fafc 0%, #f0fdfa 100%);
-  border:1px solid rgba(20, 184, 166, 0.45);
-  border-radius:12px;
-  padding:9px 11px;
-  white-space:pre-line;word-break:break-word;
-}
-.dc-body .en-line{
-  direction:ltr;text-align:right;display:block;
-  font-weight:800;font-size:13.5px;color:var(--ink-dark);
-}
-.dc-body .ar-line{
-  display:block;font-weight:800;font-size:13.5px;
-  color:var(--ink-dark);margin-top:4px;
-}
-.dc-body .sub{
-  display:inline-block;margin-top:7px;font-size:11.5px;font-weight:700;
-  color:var(--ink-dark);
-  background:rgba(20, 184, 166, 0.16);
-  border:1px solid rgba(15, 118, 110, 0.35);
-  padding:2px 9px;border-radius:999px;
-}
-.pill{
-  display:inline-block;
-  background:rgba(20, 184, 166, 0.2);
-  border:1px solid rgba(15, 118, 110, 0.45);
-  color:var(--ink-dark);
-  border-radius:999px;
-  padding:1px 8px;font-size:11px;font-weight:800;
-  margin-inline-start:5px;direction:ltr;
-}
+.med-card::before{content:'';position:absolute;top:0;right:0;width:5px;height:100%;background:linear-gradient(180deg,#14b8a6,#0284c7,#1e3a8a);}
+.med-source{position:absolute;top:8px;left:8px;font-size:9px;font-weight:800;padding:2px 6px;border-radius:999px;background:rgba(20,184,166,.15);border:1px solid rgba(15,118,110,.3);color:#0f766e;direction:ltr;}
+.med-title{font-family:'Tajawal',sans-serif;font-weight:800;font-size:15px;color:#0f172a;margin-bottom:8px;line-height:1.35;padding-left:8px;padding-right:60px;}
+.med-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px;padding-left:8px;}
+.med-badge{font-size:11px;font-weight:700;background:rgba(20,184,166,.14);border:1px solid rgba(15,118,110,.3);color:#0f766e;padding:2px 9px;border-radius:999px;white-space:nowrap;}
+.med-row{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#0369a1;font-weight:700;margin-top:4px;padding-left:8px;line-height:1.4;}
+.med-row svg{width:13px;height:13px;flex:0 0 13px;stroke:#0d9488;fill:none;stroke-width:2.2;stroke-linecap:round;}
+.med-row.agent{color:#475569;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;}
+.grid-card{background:linear-gradient(145deg,rgba(15,36,68,.88),rgba(8,19,38,.94));border:1.5px solid rgba(45,212,191,.28);border-radius:16px;padding:18px 12px;text-align:center;cursor:pointer;transition:transform .15s,border-color .2s,box-shadow .2s;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 8px 22px rgba(0,0,0,.35);min-height:120px;justify-content:center;}
+.grid-card:hover{border-color:rgba(94,234,212,.6);}
+.grid-card:active{transform:scale(.97);}
+.grid-icon{font-size:2.6rem;line-height:1;filter:drop-shadow(0 2px 8px rgba(20,184,166,.4));}
+.grid-title{font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:13.5px;color:#e0f2fe;line-height:1.4;word-break:break-word;}
+.grid-title.ltr{direction:ltr;}
+.detail-card{position:relative;border-radius:16px;padding:14px;margin-bottom:12px;background:linear-gradient(135deg,#072530 0%,#0a3642 56%,#0f766e 100%);border:1.5px solid rgba(20,184,166,.42);box-shadow:0 9px 22px rgba(2,12,27,.48),0 0 18px rgba(20,184,166,.1);overflow:hidden;}
+.detail-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#14b8a6,#5eead4,transparent);}
+.dc-head{display:flex;align-items:center;gap:10px;margin-bottom:9px;position:relative;z-index:2;}
+.dc-num{width:28px;height:28px;border-radius:9px;background:rgba(20,184,166,.28);border:1px solid rgba(255,255,255,.35);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:0 0 28px;}
+.dc-title{font-family:'Reem Kufi',sans-serif;font-size:13.5px;font-weight:700;color:#e6fffb;line-height:1.45;}
+.dc-body{position:relative;z-index:2;font-size:13px;line-height:1.8;color:#0f172a;font-weight:600;background:linear-gradient(145deg,#f8fafc,#f0fdfa);border:1px solid rgba(20,184,166,.45);border-radius:12px;padding:10px 12px;white-space:pre-line;word-break:break-word;}
+.dc-body .label{display:inline-block;font-size:11px;font-weight:800;color:#0f766e;margin-inline-end:6px;}
+.dc-body strong{color:#0f172a;font-weight:800;}
+.dc-body .en-line{direction:ltr;text-align:right;display:block;font-weight:800;font-size:13.5px;}
+.dc-body .row-block{display:block;margin-bottom:4px;}
+.dc-body .row-block:last-child{margin-bottom:0;}
+.empty-state{text-align:center;padding:30px 20px;color:#94a3b8;font-size:13.5px;line-height:1.7;background:rgba(15,33,62,.45);border:1px dashed rgba(148,163,184,.22);border-radius:18px;margin-top:8px;}
+.empty-state .big-icon{font-size:2.2rem;margin-bottom:12px;display:block;opacity:.7;}
+.empty-state .dl-cta{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 18px;background:linear-gradient(135deg,#fde68a,#eab308);color:#0f172a;border:none;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 6px 18px rgba(234,179,8,.35);}
+.empty-state .dl-cta:active{transform:scale(.96);}
+.dl-toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(24px);background:rgba(15,23,42,.96);color:#e0f2fe;padding:11px 20px;border-radius:13px;font-size:13px;font-weight:600;z-index:1000;box-shadow:0 8px 24px rgba(0,0,0,.55);border:1px solid rgba(94,234,212,.35);opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;max-width:92vw;text-align:center;line-height:1.5;}
+.dl-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.dl-toast.ok{border-color:rgba(52,211,153,.6);color:#a7f3d0;}
+.dl-toast.err{border-color:rgba(248,113,113,.6);color:#fecaca;}
 </style>
 </head>
 <body>
-
-<div id="dustLayer"></div>
-
-<!-- الصفحة الرئيسية -->
-<section id="page-home" class="page active">
-  <div class="home-inner">
-    <div class="logo-box" id="logoBox">
-      <div class="logo-badge">
-        <span class="logo-cross" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
-            <path d="M12 5v14M5 12h14"/>
-          </svg>
-        </span>
-        <span class="logo-text">فارماء حاشي</span>
-      </div>
-    </div>
-
-    <div class="home-center">
-      <button class="capsule-btn" id="btnMeds" aria-label="أدوية">
-        <div class="capsule">
-          <span class="cap-half l"></span>
-          <span class="cap-half r"></span>
-          <span class="capsule-label">أدوية</span>
-        </div>
-      </button>
-      <p class="hint">اضغط على الكبسولة لفتح دليل الأدوية</p>
-    </div>
-
-    <div class="data-bar hidden" id="dataBar">
-      <div class="title" id="barTitle">تنزيل البيانات</div>
-      <div class="desc" id="barDesc">يجب تنزيل قاعدة بيانات الأدوية لـ (فارماء حاشي) مرة واحدة لتعمل بعدها بدون إنترنت.</div>
-      <button class="dl-btn" id="dlBtn">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
-        </svg>
-        <span id="dlBtnText">تنزيل البيانات الآن</span>
-      </button>
-      <div class="data-status" id="dataStatus"></div>
-    </div>
-  </div>
-</section>
-
-<!-- صفحة قائمة الأدوية -->
-<section id="page-list" class="page">
-  <header class="list-header">
-    <div class="hdr-row">
-      <button class="back-btn" id="backFromList" aria-label="رجوع">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 18l6-6-6-6"/>
-        </svg>
-      </button>
-
-      <div class="brand-badge" aria-label="Pharma-Hashi فارماء-حاشي">
-        <span class="brand-badge-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M10.5 20.5l10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="M8.5 8.5l7 7"/></svg>
-        </span>
-        <div class="brand-badge-texts">
-          <span class="brand-en">Pharma-Hashi</span>
-          <span class="brand-ar">فارماء-حاشي</span>
-        </div>
-      </div>
-
-      <a class="tg-btn" href="https://t.me/pharm590" target="_blank" rel="noopener noreferrer" aria-label="تيليجرام">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M21.944 4.668a1.5 1.5 0 0 0-1.62-.255L3.35 11.01a1.5 1.5 0 0 0 .12 2.84l4.12 1.33 1.57 5.02a1.5 1.5 0 0 0 2.57.58l2.31-2.54 4.27 3.13a1.5 1.5 0 0 0 2.36-.92l2.6-13.5a1.5 1.5 0 0 0-.61-1.57zM9.45 14.37l8.58-5.72-6.64 7.34-.25 3.12-1.26-4.04-2.83-.91 2.4-.77z"/>
-        </svg>
-        <span>تيليجرام</span>
-      </a>
-    </div>
-    <div class="search-box">
-      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
-      <input id="searchInput" type="search" autocomplete="off" spellcheck="false"
-             placeholder="ابحث بالاسم العلمي أو التجاري أو الوكيل…">
-      <button class="clear-btn" id="clearBtn" aria-label="مسح">✕</button>
-    </div>
-  </header>
-  <div class="list-body" id="listBody"></div>
-  <button class="scroll-top-btn" id="scrollTopBtn" aria-label="العودة إلى الأعلى" title="العودة إلى الأعلى">
-    <svg viewBox="0 0 24 24"><path d="M12 19V5m0 0l-6 6m6-6l6 6"/></svg>
-  </button>
-</section>
-
-<!-- صفحة تفاصيل الدواء -->
-<section id="page-detail" class="page">
-  <header class="list-header">
-    <div class="hdr-row">
-      <button class="back-btn" id="backFromDetail" aria-label="رجوع">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 18l6-6-6-6"/>
-        </svg>
-      </button>
-      <h2 class="hdr-title" id="detailTitle">تفاصيل الدواء</h2>
-    </div>
-  </header>
-  <div class="list-body" id="detailBody"></div>
-</section>
+<div id="app"></div>
+<div id="dlToast" class="dl-toast"></div>
 
 <script>
-const FIREBASE_CONFIG = {
+/* ============ Firebase Config ============ */
+const FIREBASE_DRUGS_CFG = {
   apiKey: "AIzaSyBcmgEXWDIgxUy1vTQJI2182fyGWD7kdZU",
   authDomain: "drugs-6e4f8.firebaseapp.com",
   databaseURL: "https://drugs-6e4f8-default-rtdb.firebaseio.com",
   projectId: "drugs-6e4f8",
   storageBucket: "drugs-6e4f8.firebasestorage.app",
   messagingSenderId: "421635622187",
-  appId: "1:421635622187:web:fce24a10ebf19eeb61f16e",
-  measurementId: "G-FC9VVF893P"
+  appId: "1:421635622187:web:fce24a10ebf19eeb61f16e"
+};
+const FIREBASE_SYSTEMS_CFG = {
+  apiKey: "AIzaSyDM9VS5HevrXCKwsF4YI-bgSACb9X-rbF4",
+  authDomain: "mtadd-8458b.firebaseapp.com",
+  databaseURL: "https://mtadd-8458b-default-rtdb.firebaseio.com",
+  projectId: "mtadd-8458b",
+  storageBucket: "mtadd-8458b.firebasestorage.app",
+  messagingSenderId: "877911180706",
+  appId: "1:877911180706:web:ef30558cf892a3da4d1efb"
 };
 
-const MED_PATHS = [
-  'medicines',
-  'drugs/medicines',
-  'drugs',
-  'medications',
-  'items',
-  'products'
-];
+const LS_MEDS_KEY = 'pharmanex_meds_v2';
+const LS_SYSTEMS_KEY = 'pharmanex_systems_v2';
+const LS_TS_MEDS = 'pharmanex_ts_meds_v2';
+const LS_TS_SYSTEMS = 'pharmanex_ts_systems_v2';
+const TG_URL = 'https://t.me/pharm590';
 
-const DB_PATH_META = 'meta/version';
+/* ============ Fallback ============ */
+const FALLBACK_DATA = {"systems":[
+  {"id":"git","name":"الجهاز الهضمي","diseases":[{"id":"peptic_ulcer_gerd","name":"قرحة المعدة والارتجاع","generics":[{"id":"pantoprazole","name":"Pantoprazole","brands":[{"id":"seb_pant_40","details":{"generic_name":"Pantoprazole 40 mg","brand_info":{"brand_name":"سب بانت","package":"فيال - 40 ملغ (الوكيل: هيلان)","dosage_form":"فيال"},"mechanism_of_action":"مثبط لمضخة البروتون.","indications":"قرحة المعدة والارتجاع.","side_effects":"صداع، إسهال.","contraindications":"فرط الحساسية."}}]}]}]},
+  {"id":"musculoskeletal","name":"الجهاز العضلي الهيكلي","diseases":[{"id":"pain_inflammation","name":"الآلام والالتهابات","generics":[{"id":"diclofenac_sodium","name":"Diclofenac Sodium","brands":[{"id":"voltagic_50","details":{"generic_name":"Diclofenac Sodium 50 mg","brand_info":{"brand_name":"فولتاجيزيك","package":"أقراص - 50 ملغ (الوكيل: العابد)","dosage_form":"أقراص"},"mechanism_of_action":"مضاد التهاب غير ستيرويدي.","indications":"مسكن للألم.","side_effects":"حرقة المعدة.","contraindications":"القرحة الهضمية النشطة."}}]}]}]},
+  {"id":"respiratory","name":"الجهاز التنفسي","diseases":[{"id":"productive_cough_bronchitis","name":"السعال المصحوب ببلغم","generics":[{"id":"ambroxol","name":"Ambroxol","brands":[{"id":"azimex_100","details":{"generic_name":"Ambroxol + Guaifenesin","brand_info":{"brand_name":"أزيميكس","package":"قارورة 100 مل (الوكيل: العابد)","dosage_form":"شراب"},"mechanism_of_action":"مذيب وطارد للبلغم.","indications":"السعال المصحوب ببلغم.","side_effects":"اضطرابات معوية خفيفة.","contraindications":"فرط الحساسية."}}]}]}]}
+]};
 
-const LS_DATA = 'pharma_hashi_meds_v2';
-const LS_VER  = 'pharma_hashi_ver_v2';
-const LS_TIME = 'pharma_hashi_time_v2';
-const LS_SRC  = 'pharma_hashi_src_v2';
+/* ============ State ============ */
+let medsList = [];
+let systemsData = FALLBACK_DATA;
+let ALL_MEDS = [];
+let MEDS_MAP = new Map();
+let lastMedsTs = 0;
+let lastSystemsTs = 0;
+let currentScreen = 'home';   // تتبع الشاشة لتجنب scroll reset العشوائي
 
-let MEDS = [];
-let fbApi = null;
-let currentMedId = null;
-let dustTimer = null;
-let currentSource = '';
-let pendingRemoteList = null;
-let pendingRemoteSource = '';
+const systemIcons = {
+  git:'🫀', musculoskeletal:'🦴', respiratory:'🫁',
+  cardiovascular:'❤️', genitourinary_gynecology:'🩺',
+  dermatology:'🧴', infectious_antibiotics:'🦠',
+  ent_nasal:'👃', nervous_system:'🧠', endocrine_immunology:'🛡️'
+};
 
-function esc(s){
-  return String(s === undefined || s === null ? '' : s)
-    .replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app = document.getElementById('app');
+function esc(s){return String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function extractAgent(p){if(!p) return '';const m=p.match(/الوكيل[:\s]*([^)]+)/);return m?m[1].trim():'';}
+function cleanPackage(p){if(!p) return '';return p.replace(/\s*\(الوكيل[^)]*\)/,'').trim();}
+
+const SVG_BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
+const SVG_SEARCH='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>';
+const SVG_FLASK='<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.5L5.2 18.2A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-2.8L14 9.5V3"/><path d="M7.5 14h9"/></svg>';
+const SVG_BUILDING='<svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h2m2 0h2M9 14h2m2 0h2"/></svg>';
+const SVG_DOWNLOAD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>';
+const SVG_REFRESH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>';
+const SVG_CHECK='<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>';
+
+/* ============ Firebase ============ */
+let _fbLoaded = false, _drugsApi = null, _sysFs = null, _sysFsMod = null, _sysRtdbApi = null;
+async function loadFirebaseSDK(){
+  if(_fbLoaded) return;
+  const appMod = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js");
+  const dbMod  = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js");
+  const fsMod  = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js");
+  const drugsApp = appMod.initializeApp(FIREBASE_DRUGS_CFG, 'pharmanex-drugs');
+  const sysApp   = appMod.initializeApp(FIREBASE_SYSTEMS_CFG, 'pharmanex-systems');
+  _drugsApi = { db: dbMod.getDatabase(drugsApp), ref: dbMod.ref, get: dbMod.get };
+  _sysFs = fsMod.initializeFirestore(sysApp, { experimentalForceLongPolling: true, useFetchStreams: false });
+  _sysFsMod = fsMod;
+  _sysRtdbApi = { db: dbMod.getDatabase(sysApp), ref: dbMod.ref, get: dbMod.get };
+  _fbLoaded = true;
 }
-function safeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
-function safeSet(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } }
-function simpleHash(str){
-  let h = 5381;
-  for(let i=0;i<str.length;i++){ h = ((h<<5)+h+str.charCodeAt(i))|0; }
-  return 'v' + Math.abs(h);
-}
 
+/* ============ Meds normalization ============ */
 function normalizeMed(raw, id){
   const o = raw || {};
-  const g = (...keys) => {
-    for(const k of keys){
-      if(o[k] !== undefined && o[k] !== null && String(o[k]).trim() !== '') return o[k];
-    }
-    return '';
-  };
+  const g = (...keys) => { for(const k of keys){ if(o[k] !== undefined && o[k] !== null && String(o[k]).trim() !== '') return o[k]; } return ''; };
   return {
     id: id || g('id','key') || ('m_' + Math.random().toString(36).slice(2,9)),
-    tradeNameEn:       String(g('tradeNameEn','tradeNameEN','trade_en','nameEn','nameEN','englishName','tradeName','brandName')),
-    tradeNameAr:       String(g('tradeNameAr','tradeNameAR','trade_ar','nameAr','nameAR','arabicName','tradeNameArabic')),
-    doseEn:            String(g('doseEn','doseEN','dose_en','dose','strength','doseEnglish')),
-    doseAr:            String(g('doseAr','doseAR','dose_ar','doseArabic','strengthAr')),
-    form:              String(g('form','dosageForm','drugForm','shape','formAr')),
-    scientificName:    String(g('scientificName','scientific_name','scienceName','genericName','scientific')),
-    agent:             String(g('agent','agentName','company','distributor','marketingCompany','supplier')) || 'فارماء حاشي',
-    mechanism:         String(g('mechanism','mechanismOfAction','moa','action','mechanismAr')),
-    uses:              String(g('uses','indications','usage','use','indication')),
-    sideEffects:       String(g('sideEffects','side_effects','adverseEffects','sideEffect','adverseReactions')),
+    tradeNameEn: String(g('tradeNameEn','tradeNameEN','trade_en','nameEn','nameEN','englishName','tradeName','brandName')),
+    tradeNameAr: String(g('tradeNameAr','tradeNameAR','trade_ar','nameAr','nameAR','arabicName','tradeNameArabic')),
+    doseEn: String(g('doseEn','doseEN','dose_en','dose','strength','doseEnglish')),
+    doseAr: String(g('doseAr','doseAR','dose_ar','doseArabic','strengthAr')),
+    form: String(g('form','dosageForm','drugForm','shape','formAr')),
+    scientificName: String(g('scientificName','scientific_name','scienceName','genericName','scientific')),
+    agent: String(g('agent','agentName','company','distributor','marketingCompany','supplier')) || 'غير محدد',
+    mechanism: String(g('mechanism','mechanismOfAction','moa','action','mechanismAr')),
+    uses: String(g('uses','indications','usage','use','indication')),
+    sideEffects: String(g('sideEffects','side_effects','adverseEffects','sideEffect','adverseReactions')),
     contraindications: String(g('contraindications','contra','contraindication','warnings','precautions'))
   };
 }
-
-function looksLikeMed(o){
-  if(!o || typeof o !== 'object' || Array.isArray(o)) return false;
-  const keys = Object.keys(o).map(k => k.toLowerCase());
-  const hints = ['tradenameen','tradenamear','scientificname','doseen','dosear','agent','mechanism','uses'];
-  return keys.some(k => hints.includes(k));
-}
-
+function looksLikeMed(o){if(!o||typeof o!=='object'||Array.isArray(o))return false;const keys=Object.keys(o).map(k=>k.toLowerCase());const hints=['tradenameen','tradenamear','scientificname','doseen','dosear','agent','mechanism','uses'];return keys.some(k=>hints.includes(k));}
 function parseMedsNode(val){
   if(!val) return [];
   const out = [];
-  if(Array.isArray(val)){
-    val.forEach((v,i)=>{
-      if(v && typeof v === 'object') out.push(normalizeMed(v, String(i)));
-    });
-  }else if(typeof val === 'object'){
-    Object.keys(val).forEach(k=>{
-      const v = val[k];
-      if(v && typeof v === 'object' && !Array.isArray(v)){
-        const nm = normalizeMed(v, k);
-        if(nm.tradeNameEn || nm.tradeNameAr || nm.scientificName){
-          out.push(nm);
-        }
-      }
-    });
-  }
+  if(Array.isArray(val)){ val.forEach((v,i)=>{ if(v && typeof v==='object') out.push(normalizeMed(v,String(i))); }); }
+  else if(typeof val==='object'){ Object.keys(val).forEach(k=>{ const v=val[k]; if(v && typeof v==='object' && !Array.isArray(v)){ const nm=normalizeMed(v,k); if(nm.tradeNameEn||nm.tradeNameAr||nm.scientificName) out.push(nm); } }); }
   return out;
 }
-
 function deepFindMeds(obj, depth, pathPrefix){
-  depth = depth || 0;
-  pathPrefix = pathPrefix || '';
-  if(depth > 4 || !obj || typeof obj !== 'object') return null;
-
+  depth=depth||0; pathPrefix=pathPrefix||'';
+  if(depth>4 || !obj || typeof obj!=='object') return null;
   const direct = parseMedsNode(obj);
   if(direct.length) return { list: direct, path: pathPrefix };
   if(Array.isArray(obj)) return null;
-
   for(const k of Object.keys(obj)){
     const v = obj[k];
-    if(!v || typeof v !== 'object') continue;
-    if(looksLikeMed(v)){
-      return { list: [normalizeMed(v, k)], path: pathPrefix + '/' + k };
-    }
-    const sub = deepFindMeds(v, depth + 1, pathPrefix + '/' + k);
+    if(!v || typeof v!=='object') continue;
+    if(looksLikeMed(v)) return { list:[normalizeMed(v,k)], path: pathPrefix+'/'+k };
+    const sub = deepFindMeds(v, depth+1, pathPrefix+'/'+k);
     if(sub && sub.list.length) return sub;
   }
   return null;
 }
 
-async function initFirebase(){
-  if(fbApi) return fbApi;
-  const appMod = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js");
-  const dbMod  = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js");
-  const app = appMod.initializeApp(FIREBASE_CONFIG);
-  const db  = dbMod.getDatabase(app);
-  fbApi = { db, ref: dbMod.ref, get: dbMod.get };
-  return fbApi;
-}
-
-async function fetchMedsFromFirebase(){
-  const { db, ref, get } = await initFirebase();
-
-  for(const path of MED_PATHS){
+/* ============ Download meds ============ */
+async function downloadMedicinesFromFirebase(){
+  await loadFirebaseSDK();
+  const paths = ['medicines','drugs/medicines','drugs','medications','items','products'];
+  for(const path of paths){
     try{
-      const snap = await get(ref(db, path));
+      const snap = await _drugsApi.get(_drugsApi.ref(_drugsApi.db, path));
       const val = snap.val();
       if(!val) continue;
-
-      if(looksLikeMed(val)){
-        currentSource = path;
-        return [normalizeMed(val, 'single_0')];
-      }
-
+      if(looksLikeMed(val)) return [normalizeMed(val,'single_0')];
       const list = parseMedsNode(val);
-      if(list.length){
-        currentSource = path;
-        return list;
-      }
-
-      const deep = deepFindMeds(val, 0, '/' + path);
-      if(deep && deep.list.length){
-        currentSource = deep.path.replace(/^\//,'');
-        return deep.list;
-      }
-    }catch(e){}
+      if(list.length) return list;
+      const deep = deepFindMeds(val,0,'/'+path);
+      if(deep && deep.list.length) return deep.list;
+    }catch(e){ console.warn('[Meds]', path, e.code||e.message); }
   }
   return [];
 }
 
-async function fetchRemoteVersion(){
-  const { db, ref, get } = await initFirebase();
-  try{
-    const vs = await get(ref(db, DB_PATH_META));
-    if(vs.exists()) return String(vs.val());
-  }catch(e){}
-  return '';
-}
-
-function loadLocalData(){
-  const raw = safeGet(LS_DATA);
-  if(!raw) return false;
-  try{
-    const arr = JSON.parse(raw);
-    if(Array.isArray(arr) && arr.length){
-      MEDS = arr.map((m,i)=> normalizeMed(m, m.id || ('m'+i)));
-      currentSource = safeGet(LS_SRC) || '';
-      return true;
-    }
-  }catch(e){}
-  return false;
-}
-
-function saveLocalData(list, version, source){
-  MEDS = list.map((m,i)=> normalizeMed(m, m.id || ('m'+i)));
-  safeSet(LS_DATA, JSON.stringify(MEDS));
-  safeSet(LS_VER, version || simpleHash(JSON.stringify(MEDS)));
-  safeSet(LS_TIME, String(Date.now()));
-  if(source !== undefined){
-    safeSet(LS_SRC, source || '');
-    currentSource = source || '';
-  }
-}
-
-function updateScrollTopVisibility(){
-  const btn = document.getElementById('scrollTopBtn');
-  const isListActive = document.getElementById('page-list').classList.contains('active');
-  if(!btn) return;
-  btn.classList.toggle('show', isListActive && window.scrollY > 240);
-}
-
-function showPage(name){
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  const el = document.getElementById('page-' + name);
-  if(el) el.classList.add('active');
-  window.scrollTo(0,0);
-  updateScrollTopVisibility();
-  if(name === 'home') startDust(); else stopDust();
-}
-
-function safePushState(state){
-  try { history.pushState(state, ''); } catch(e){}
-}
-function safeReplaceState(state){
-  try { history.replaceState(state, ''); } catch(e){}
-}
-
-function nav(name, medId, push){
-  if(push !== false) safePushState({ name, medId: medId || null });
-  if(name === 'home'){ showPage('home'); }
-  else if(name === 'list'){ showPage('list'); renderList(document.getElementById('searchInput').value); }
-  else if(name === 'detail'){
-    if(medId) currentMedId = medId;
-    renderDetail(currentMedId);
-    showPage('detail');
-  }
-}
-
-window.addEventListener('popstate', (e)=>{
-  const s = e.state;
-  if(!s || !s.name){ showPage('home'); return; }
-  if(s.name === 'detail' && s.medId){ currentMedId = s.medId; renderDetail(currentMedId); showPage('detail'); }
-  else if(s.name === 'list'){ renderList(document.getElementById('searchInput').value); showPage('list'); }
-  else showPage('home');
-});
-
-window.addEventListener('scroll', updateScrollTopVisibility, { passive: true });
-
-function spawnDust(){
-  const layer = document.getElementById('dustLayer');
-  const logo  = document.getElementById('logoBox');
-  if(!layer || !logo) return;
-  const r = logo.getBoundingClientRect();
-  const p = document.createElement('div');
-  p.className = 'dust';
-  const size = 2 + Math.random() * 3.4;
-  const teal = Math.random() > 0.45;
-  p.style.width  = size + 'px';
-  p.style.height = size + 'px';
-  p.style.left   = (r.left + Math.random() * r.width) + 'px';
-  p.style.top    = (r.bottom - 4) + 'px';
-  p.style.setProperty('--dx', (Math.random() * 180 - 90).toFixed(1) + 'px');
-  p.style.animationDuration = (3 + Math.random() * 3).toFixed(2) + 's';
-  if(teal){
-    p.style.background = 'radial-gradient(circle, rgba(255,255,255,.95), rgba(45,212,191,.85) 65%, transparent 100%)';
-    p.style.boxShadow  = '0 0 8px rgba(45,212,191,.7)';
-  }else{
-    p.style.background = 'radial-gradient(circle, #ffffff, rgba(125,211,252,.85) 65%, transparent 100%)';
-    p.style.boxShadow  = '0 0 8px rgba(125,211,252,.7)';
-  }
-  layer.appendChild(p);
-  setTimeout(()=>{ p.remove(); }, 6500);
-}
-function startDust(){
-  if(dustTimer) return;
-  for(let i=0;i<6;i++) setTimeout(spawnDust, i*160);
-  dustTimer = setInterval(spawnDust, 130);
-}
-function stopDust(){ if(dustTimer){ clearInterval(dustTimer); dustTimer = null; } }
-
-const BUILDING_SVG = '<svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h2m2 0h2M9 14h2m2 0h2M10 21v-4h4v4"/></svg>';
-
-function renderList(query){
-  const body = document.getElementById('listBody');
-  const q = (query || '').trim().toLowerCase();
-
-  if(!MEDS.length){
-    body.innerHTML =
-      '<div class="empty-state">' +
-        '<div class="em"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg></div>' +
-        '<p>لا توجد بيانات أدوية محمّلة حالياً.<br>ارجع للصفحة الرئيسية لتنزيل البيانات.</p>' +
-      '</div>';
-    return;
-  }
-
-  const arr = MEDS.slice().sort((a,b)=>{
-    const x = (a.tradeNameEn || a.tradeNameAr || '').toString();
-    const y = (b.tradeNameEn || b.tradeNameAr || '').toString();
-    return x.localeCompare(y, 'en', { sensitivity:'base' });
-  });
-
-  const filtered = q ? arr.filter(m=>{
-    const hay = [
-      m.tradeNameEn, m.tradeNameAr, m.scientificName, m.agent,
-      m.doseEn, m.doseAr, m.form
-    ].filter(Boolean).join(' ').toLowerCase();
-    return hay.indexOf(q) !== -1;
-  }) : arr;
-
-  if(!filtered.length){
-    body.innerHTML =
-      '<div class="empty-state">' +
-        '<div class="em"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg></div>' +
-        '<p>لا توجد نتائج مطابقة لبحثك.</p>' +
-      '</div>';
-    return;
-  }
-
-  body.innerHTML = filtered.map(m=>{
-    const en = esc(m.tradeNameEn || m.tradeNameAr || '—');
-    const ar = esc(m.tradeNameAr || m.tradeNameEn || '—');
-    const dEn = m.doseEn ? '<b>' + esc(m.doseEn) + '</b>' : '';
-    const dAr = m.doseAr ? '<b>' + esc(m.doseAr) + '</b>' : '';
-    const agentName = esc(m.agent || 'فارماء حاشي');
-    const hasMeta = Boolean(m.scientificName || m.form);
-    return '' +
-      '<div class="med-card" data-id="' + esc(m.id) + '">' +
-        '<div class="mc-top">' +
-          '<div class="mc-en">' + en + dEn + '</div>' +
-          '<div class="mc-ar">' + ar + dAr + '</div>' +
-        '</div>' +
-        (hasMeta
-          ? '<div class="mc-meta-row">' +
-              (m.scientificName ? '<span class="mc-sci">' + esc(m.scientificName) + '</span>' : '') +
-              (m.form ? '<span class="mc-form">' + esc(m.form) + '</span>' : '') +
-            '</div>'
-          : '') +
-        '<div class="mc-agent">' + BUILDING_SVG + '<span>' + agentName + '</span></div>' +
-      '</div>';
-  }).join('');
-}
-
-const ICONS = {
-  pill: '<svg viewBox="0 0 24 24"><path d="M10.5 20.5l10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="M8.5 8.5l7 7"/></svg>',
-  flask: '<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.5L5.2 18.2A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-2.8L14 9.5V3"/><path d="M7.5 14h9"/></svg>',
-  building: '<svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h2m2 0h2M9 14h2m2 0h2"/></svg>',
-  gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
-  check: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/></svg>',
-  warn: '<svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4m0 4h.01"/></svg>',
-  ban: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.64 5.64l12.72 12.72"/></svg>'
-};
-
-const DETAIL_SECTIONS = [
-  { key:'trade',   title:'الاسم التجاري', icon:ICONS.pill },
-  { key:'sci',     title:'الاسم العلمي (Scientific Name)', icon:ICONS.flask },
-  { key:'agent',   title:'الوكيل / الشركة', icon:ICONS.building },
-  { key:'mech',    title:'آلية العمل (Mechanism of Action)', icon:ICONS.gear },
-  { key:'uses',    title:'الاستخدامات (Uses)', icon:ICONS.check },
-  { key:'side',    title:'الآثار الجانبية (Side Effects)', icon:ICONS.warn },
-  { key:'contra',  title:'موانع الاستخدام (Contraindications)', icon:ICONS.ban }
-];
-
-function renderDetail(medId){
-  const body = document.getElementById('detailBody');
-  const titleEl = document.getElementById('detailTitle');
-  const med = MEDS.find(m => m.id === medId);
-
-  if(!med){
-    titleEl.textContent = 'تفاصيل الدواء';
-    body.innerHTML = '<div class="empty-state"><p>لم يتم العثور على الدواء.</p></div>';
-    return;
-  }
-
-  titleEl.textContent = med.tradeNameAr || med.tradeNameEn || 'تفاصيل الدواء';
-
-  const bodies = {
-    trade:
-      (med.tradeNameEn || med.tradeNameAr
-        ? '<span class="en-line">' + esc(med.tradeNameEn || med.tradeNameAr) +
-          (med.doseEn ? ' <span class="pill">' + esc(med.doseEn) + '</span>' : '') + '</span>'
-        : '') +
-      (med.tradeNameAr
-        ? '<span class="ar-line">' + esc(med.tradeNameAr) +
-          (med.doseAr ? ' <span class="pill">' + esc(med.doseAr) + '</span>' : '') + '</span>'
-        : '') +
-      (med.form ? '<span class="sub">الشكل الدوائي: ' + esc(med.form) + '</span>' : ''),
-    sci:   esc(med.scientificName || 'غير متوفر'),
-    agent: esc(med.agent || 'فارماء حاشي'),
-    mech:  esc(med.mechanism || 'غير متوفر'),
-    uses:  esc(med.uses || 'غير متوفر'),
-    side:  esc(med.sideEffects || 'غير متوفر'),
-    contra:esc(med.contraindications || 'غير متوفر')
+/* ============ Systems normalization ============ */
+function normalizeBrands(val){
+  if(!val) return [];
+  const out=[]; const conv=(b,id)=>{ if(!b||typeof b!=='object') return null;
+    if(b.details) return {id, details:b.details};
+    return {id, details:{
+      generic_name: b.generic_name||'',
+      brand_info:{brand_name:b.brand_name||id, package:b.package||'', dosage_form:b.dosage_form||''},
+      mechanism_of_action: b.mechanism||b.mechanism_of_action||'',
+      indications: b.indications||'', side_effects: b.side_effects||b.sideEffects||'',
+      contraindications: b.contraindications||''
+    }};
   };
-
-  body.innerHTML = DETAIL_SECTIONS.map(s =>
-    '<div class="detail-card">' +
-      '<div class="dc-head">' +
-        '<div class="dc-icon">' + s.icon + '</div>' +
-        '<div class="dc-title">' + s.title + '</div>' +
-      '</div>' +
-      '<div class="dc-body">' + bodies[s.key] + '</div>' +
-    '</div>'
-  ).join('');
+  if(Array.isArray(val)){ val.forEach((b,i)=>{ const r=conv(b,b.id||String(i)); if(r) out.push(r); }); }
+  else if(typeof val==='object'){ Object.keys(val).forEach(id=>{ const r=conv(val[id],id); if(r) out.push(r); }); }
+  return out;
+}
+function normalizeGenerics(val){
+  if(!val) return [];
+  const out=[]; const conv=(g,id)=>{ if(!g||typeof g!=='object') return null; return {id:g.id||id, name:g.name||id, brands:normalizeBrands(g.brands)}; };
+  if(Array.isArray(val)){ val.forEach((g,i)=>{ const r=conv(g,g.id||String(i)); if(r) out.push(r); }); }
+  else if(typeof val==='object'){ Object.keys(val).forEach(id=>{ const r=conv(val[id],id); if(r) out.push(r); }); }
+  return out;
+}
+function normalizeDiseases(val){
+  if(!val) return [];
+  const out=[]; const conv=(d,id)=>{ if(!d||typeof d!=='object') return null; return {id:d.id||id, name:d.name||id, generics:normalizeGenerics(d.generics)}; };
+  if(Array.isArray(val)){ val.forEach((d,i)=>{ const r=conv(d,d.id||String(i)); if(r) out.push(r); }); }
+  else if(typeof val==='object'){ Object.keys(val).forEach(id=>{ const r=conv(val[id],id); if(r) out.push(r); }); }
+  return out;
+}
+function normalizeSystemsTree(val){
+  if(!val) return [];
+  const systems=[]; const conv=(s,id)=>{ if(!s||typeof s!=='object') return null; return {id:s.id||id, name:s.name||id, diseases:normalizeDiseases(s.diseases)}; };
+  if(Array.isArray(val)){ val.forEach((s,i)=>{ const r=conv(s,s.id||String(i)); if(r) systems.push(r); }); }
+  else if(typeof val==='object'){ Object.keys(val).forEach(id=>{ const r=conv(val[id],id); if(r) systems.push(r); }); }
+  return systems;
 }
 
-function setBar(mode, msg, msgType){
-  const bar = document.getElementById('dataBar');
-  const title = document.getElementById('barTitle');
-  const desc = document.getElementById('barDesc');
-  const btn = document.getElementById('dlBtn');
-  const btnText = document.getElementById('dlBtnText');
-  const status = document.getElementById('dataStatus');
-
-  if(mode === 'hidden'){ bar.classList.add('hidden'); return; }
-  bar.classList.remove('hidden');
-  bar.classList.toggle('is-update', mode === 'update');
-
-  if(mode === 'first'){
-    title.textContent = 'تنزيل البيانات';
-    desc.textContent = 'يجب تنزيل قاعدة بيانات الأدوية لـ (فارماء حاشي) مرة واحدة لتعمل بعدها بدون إنترنت.';
-    btnText.textContent = 'تنزيل البيانات الآن';
-    btn.disabled = false;
-  }else if(mode === 'update'){
-    title.textContent = 'تحديث البيانات';
-    desc.textContent = 'يتوفر تحديث جديد لقاعدة بيانات الأدوية. اضغط لتنزيل التحديث.';
-    btnText.textContent = 'تحديث البيانات الآن';
-    btn.disabled = false;
-  }else if(mode === 'loading'){
-    btnText.textContent = 'جارٍ التنزيل…';
-    btn.disabled = true;
-  }else if(mode === 'ready'){
-    btnText.textContent = 'تم التنزيل ✓';
-    btn.disabled = true;
-  }
-
-  if(msg !== undefined){
-    status.textContent = msg;
-    status.className = 'data-status' + (msgType ? ' ' + msgType : '');
-  }
-}
-
-async function downloadData(){
-  if(typeof navigator !== 'undefined' && navigator.onLine === false){
-    setBar(MEDS.length ? 'update' : 'first', 'أنت في وضع عدم الاتصال بالإنترنت حالياً.', 'warn');
-    return;
-  }
-
-  setBar('loading', 'جارٍ البحث عن الأدوية في Firebase…');
-
-  try{
-    let list;
-    let source;
-
-    if(pendingRemoteList && pendingRemoteList.length){
-      list   = pendingRemoteList;
-      source = pendingRemoteSource;
-    }else{
-      list   = await fetchMedsFromFirebase();
-      source = currentSource;
-    }
-
-    if(list.length){
-      let version = '';
-      try{ version = await fetchRemoteVersion(); }catch(e){}
-      if(!version) version = simpleHash(JSON.stringify(list));
-
-      saveLocalData(list, version, source);
-      pendingRemoteList = null;
-      pendingRemoteSource = '';
-
-      renderList(document.getElementById('searchInput').value);
-
-      setBar('ready', 'تم تنزيل ' + list.length + ' دواء بنجاح.', 'ok');
-
-      setTimeout(()=>{
-        setBar('hidden');
-      }, 1500);
-      return;
-    }
-
-    setBar(MEDS.length ? 'update' : 'first', 'لم يتم العثور على أدوية في قاعدة البيانات.', 'err');
-  }catch(err){
-    setBar(MEDS.length ? 'update' : 'first', 'تعذّر الاتصال مؤقتاً. يمكنك متابعة التصفح من البيانات المحفوظة.', 'warn');
-  }
-}
-
-async function checkUpdates(){
-  const hasLocal = loadLocalData();
-  if(!hasLocal){
-    renderList('');
-    setBar('first', 'مرحباً بك — اضغط لتنزيل قاعدة الأدوية لأول مرة.', '');
-    return;
-  }
-
-  renderList('');
-  setBar('hidden');
-
-  if(typeof navigator !== 'undefined' && navigator.onLine === false){
-    return;
-  }
-
-  try{
-    const list = await fetchMedsFromFirebase();
-    if(list.length){
-      pendingRemoteList = list;
-      pendingRemoteSource = currentSource;
-      const remoteVer = simpleHash(JSON.stringify(list));
-      const localVer = safeGet(LS_VER) || '';
-      if(remoteVer && remoteVer !== localVer){
-        setBar('update', 'يتوفر إصدار أحدث من قاعدة البيانات.', 'warn');
+async function readSystemsFromFirestore(){
+  const { collection, getDocs } = _sysFsMod;
+  const systemsSnap = await getDocs(collection(_sysFs, 'systems'));
+  if(systemsSnap.empty) return { systems:[], reason:'collection "systems" فارغة' };
+  const systems = [];
+  for(const sysDoc of systemsSnap.docs){
+    const sysData = sysDoc.data() || {};
+    const system = { id: sysDoc.id, name: sysData.name || sysDoc.id, diseases: [] };
+    try{
+      const disSnap = await getDocs(collection(_sysFs, 'systems', sysDoc.id, 'diseases'));
+      for(const disDoc of disSnap.docs){
+        const disData = disDoc.data() || {};
+        const disease = { id: disDoc.id, name: disData.name || disDoc.id, generics: [] };
+        try{
+          const genSnap = await getDocs(collection(_sysFs, 'systems', sysDoc.id, 'diseases', disDoc.id, 'generics'));
+          for(const genDoc of genSnap.docs){
+            const genData = genDoc.data() || {};
+            const generic = { id: genDoc.id, name: genData.name || genDoc.id, brands: [] };
+            try{
+              const brSnap = await getDocs(collection(_sysFs, 'systems', sysDoc.id, 'diseases', disDoc.id, 'generics', genDoc.id, 'brands'));
+              for(const brDoc of brSnap.docs){
+                const br = brDoc.data() || {};
+                generic.brands.push({ id: brDoc.id, details:{
+                  generic_name: br.generic_name || generic.name,
+                  brand_info: { brand_name: br.brand_name || brDoc.id, package: br.package || '', dosage_form: br.dosage_form || '' },
+                  mechanism_of_action: br.mechanism || '', indications: br.indications || '',
+                  side_effects: br.side_effects || '', contraindications: br.contraindications || ''
+                }});
+              }
+            }catch(e){}
+            disease.generics.push(generic);
+          }
+        }catch(e){}
+        system.diseases.push(disease);
       }
+    }catch(e){}
+    systems.push(system);
+  }
+  return { systems, reason: 'ok' };
+}
+
+async function readSystemsFromRtdb(){
+  try{
+    const s = await _sysRtdbApi.get(_sysRtdbApi.ref(_sysRtdbApi.db, 'systems'));
+    const v = s.val();
+    if(v){
+      const systems = normalizeSystemsTree(v);
+      if(systems.length > 0) return { systems, reason: 'ok', source: '/systems' };
     }
+  }catch(e){ console.warn('[RTDB]', e.code||e.message); }
+  return { systems: [], reason: 'لا يوجد' };
+}
+
+async function downloadSystemsFromFirebase(){
+  await loadFirebaseSDK();
+  try{
+    const fs = await readSystemsFromFirestore();
+    if(fs.systems.length > 0) return { systems: fs.systems, source: 'Firestore' };
+  }catch(e){ console.warn('[FS]', e.code||e.message); }
+  try{
+    const rd = await readSystemsFromRtdb();
+    if(rd.systems.length > 0) return { systems: rd.systems, source: 'RTDB' };
+  }catch(e){ console.warn('[RTDB]', e.code||e.message); }
+  return { systems: [], source: null };
+}
+
+/* ============ Storage ============ */
+function saveMedsCache(list){
+  try{
+    localStorage.setItem(LS_MEDS_KEY, JSON.stringify(list));
+    localStorage.setItem(LS_TS_MEDS, String(Date.now()));
+    lastMedsTs = Date.now();
+  }catch(e){ console.error('saveMeds', e); }
+}
+function saveSystemsCache(data){
+  try{
+    localStorage.setItem(LS_SYSTEMS_KEY, JSON.stringify(data));
+    localStorage.setItem(LS_TS_SYSTEMS, String(Date.now()));
+    lastSystemsTs = Date.now();
+  }catch(e){ console.error('saveSystems', e); }
+}
+function loadCaches(){
+  try{
+    const raw = localStorage.getItem(LS_MEDS_KEY);
+    if(raw){ const list = JSON.parse(raw); if(Array.isArray(list) && list.length) medsList = list; }
+    lastMedsTs = Number(localStorage.getItem(LS_TS_MEDS) || 0);
+  }catch(e){}
+  try{
+    const raw = localStorage.getItem(LS_SYSTEMS_KEY);
+    if(raw){ const data = JSON.parse(raw); if(data && Array.isArray(data.systems) && data.systems.length) systemsData = data; }
+    lastSystemsTs = Number(localStorage.getItem(LS_TS_SYSTEMS) || 0);
   }catch(e){}
 }
+function hasMedsCache(){ return medsList.length > 0; }
+function hasSystemsCache(){ try{ return !!localStorage.getItem(LS_SYSTEMS_KEY); }catch(e){ return false; } }
+function hasAnyOfflineData(){ return hasMedsCache() || hasSystemsCache(); }
 
-function bindEvents(){
-  document.getElementById('btnMeds').addEventListener('click', ()=>{
-    if(!MEDS.length){
-      if(!loadLocalData()){
-        setBar('first', 'الرجاء تنزيل البيانات أولاً.', 'err');
-        return;
+function formatTs(ts){
+  if(!ts) return '';
+  const d = new Date(ts);
+  const pad = n => String(n).padStart(2,'0');
+  return `${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+/* ============ Index ============ */
+function rebuildAllMeds(){
+  ALL_MEDS.length = 0;
+  MEDS_MAP.clear();
+  medsList.forEach((m,i)=>{
+    const item = {
+      brandId: 'med_' + i, source: 'drugs',
+      brandName: m.tradeNameAr || m.tradeNameEn || '—',
+      packageClean: m.doseAr || m.doseEn || '',
+      dosageForm: m.form || '', genericNameFull: m.scientificName || '',
+      agent: m.agent || '', mechanism: m.mechanism || '',
+      indications: m.uses || '', sideEffects: m.sideEffects || '',
+      contraindications: m.contraindications || ''
+    };
+    ALL_MEDS.push(item);
+    MEDS_MAP.set(item.brandId, item);
+  });
+  for(const sys of (systemsData.systems || [])){
+    for(const dis of (sys.diseases || [])){
+      for(const gen of (dis.generics || [])){
+        for(const br of (gen.brands || [])){
+          const d = br.details || {}; const bi = d.brand_info || {};
+          const item = {
+            brandId: 'sys_' + br.id, source: 'systems',
+            systemId: sys.id, systemName: sys.name,
+            diseaseId: dis.id, diseaseName: dis.name,
+            genericId: gen.id, genericName: gen.name,
+            brandName: bi.brand_name || br.id,
+            packageClean: cleanPackage(bi.package),
+            dosageForm: bi.dosage_form || '',
+            genericNameFull: d.generic_name || gen.name,
+            agent: extractAgent(bi.package),
+            mechanism: d.mechanism_of_action || '',
+            indications: d.indications || '',
+            sideEffects: d.side_effects || '',
+            contraindications: d.contraindications || ''
+          };
+          ALL_MEDS.push(item);
+          MEDS_MAP.set(item.brandId, item);
+        }
       }
     }
-    nav('list');
-  });
-
-  document.getElementById('backFromList').addEventListener('click', ()=> nav('home'));
-  document.getElementById('backFromDetail').addEventListener('click', ()=> nav('list'));
-
-  const scrollTopBtn = document.getElementById('scrollTopBtn');
-  if(scrollTopBtn){
-    scrollTopBtn.addEventListener('click', ()=>{
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
   }
+}
 
-  const input = document.getElementById('searchInput');
-  const clearBtn = document.getElementById('clearBtn');
+/* ============ Toast ============ */
+let _toastTimer = null;
+function showToast(msg, type){
+  const el = document.getElementById('dlToast');
+  if(!el) return;
+  el.textContent = msg;
+  el.className = 'dl-toast show' + (type ? ' ' + type : '');
+  if(_toastTimer) clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(()=>{ el.className = 'dl-toast' + (type ? ' ' + type : ''); }, 3200);
+}
+function describeFirebaseError(e){
+  const msg = String((e && (e.message || e.code)) || e || '');
+  const low = msg.toLowerCase();
+  if(low.includes('permission')||low.includes('insufficient')||low.includes('denied')) return 'رفض Firebase القراءة (Permission denied).';
+  if(low.includes('network')||low.includes('unavailable')||low.includes('offline')) return 'تعذّر الاتصال بالشبكة.';
+  return 'فشل Firebase: ' + msg;
+}
 
-  input.addEventListener('input', ()=>{
-    clearBtn.classList.toggle('show', input.value.length > 0);
-    renderList(input.value);
-  });
-  input.addEventListener('search', ()=> renderList(input.value));
-  clearBtn.addEventListener('click', ()=>{
-    input.value = '';
-    clearBtn.classList.remove('show');
-    renderList('');
-    input.focus();
-  });
-
-  document.getElementById('listBody').addEventListener('click', (e)=>{
-    const card = e.target.closest('.med-card');
-    if(!card) return;
-    const id = card.getAttribute('data-id');
-    if(id) nav('detail', id);
-  });
-
-  document.getElementById('dlBtn').addEventListener('click', downloadData);
-
-  window.addEventListener('online', ()=>{
-    if(MEDS.length){
-      checkUpdates();
+/* ============ Download handlers ============ */
+async function handleDownloadMeds(btn){
+  if(navigator.onLine === false){ showToast('أنت غير متصل بالإنترنت','err'); return; }
+  const orig = btn ? btn.innerHTML : '';
+  if(btn){ btn.disabled = true; btn.classList.add('loading'); btn.innerHTML = SVG_REFRESH; }
+  showToast('جارٍ تنزيل بيانات الأدوية…');
+  try{
+    const list = await downloadMedicinesFromFirebase();
+    if(list.length > 0){
+      medsList = list;
+      saveMedsCache(list);
+      rebuildAllMeds();
+      renderState(history.state, true);
+      showToast(`تم تنزيل ${list.length} دواء وحفظه للاستخدام دون اتصال ✓`,'ok');
+    } else {
+      showToast('لا توجد أدوية في RTDB (drugs-6e4f8)','err');
     }
+  }catch(e){ console.error(e); showToast(describeFirebaseError(e),'err'); }
+  finally{ if(btn){ btn.disabled=false; btn.classList.remove('loading'); btn.innerHTML=orig; } }
+}
+async function handleDownloadSystems(btn){
+  if(navigator.onLine === false){ showToast('أنت غير متصل بالإنترنت','err'); return; }
+  const orig = btn ? btn.innerHTML : '';
+  if(btn){ btn.disabled = true; btn.classList.add('loading'); btn.innerHTML = SVG_REFRESH; }
+  showToast('جارٍ تنزيل بيانات الأجهزة…');
+  try{
+    const result = await downloadSystemsFromFirebase();
+    if(result.systems.length > 0){
+      systemsData = { systems: result.systems };
+      saveSystemsCache(systemsData);
+      rebuildAllMeds();
+      renderState(history.state, true);
+      const totalBrands = result.systems.reduce((sum,s)=>
+        sum + (s.diseases||[]).reduce((ss,d)=> ss + (d.generics||[]).reduce((s3,g)=> s3+(g.brands||[]).length, 0), 0), 0);
+      showToast(`تم تنزيل ${result.systems.length} جهاز و ${totalBrands} دواء وحفظه دون اتصال ✓`,'ok');
+    } else {
+      showToast('لا توجد بيانات أجهزة (Firestore أو RTDB)','err');
+    }
+  }catch(e){ console.error(e); showToast(describeFirebaseError(e),'err'); }
+  finally{ if(btn){ btn.disabled=false; btn.classList.remove('loading'); btn.innerHTML=orig; } }
+}
+
+/* ============ Navigation (محسّن) ============ */
+function navigate(state){
+  const newScreen = state.screen;
+  // إذا نفس الشاشة (مثل تحديث البحث) - لا تدفع history
+  if(history.state && history.state.screen === newScreen && newScreen === 'medicines'){
+    history.replaceState(state, '');
+    renderState(state, true);  // skip animation & scroll
+    return;
+  }
+  history.pushState(state,'');
+  renderState(state, false);
+}
+function goBack(){ window.history.back(); }
+window.addEventListener('popstate', (e)=>{ renderState(e.state || { screen:'home' }, false); });
+
+function renderState(state, skipAnimAndScroll){
+  const s = state || { screen:'home' };
+  const screenChanged = currentScreen !== s.screen;
+  currentScreen = s.screen;
+  if(!skipAnimAndScroll && screenChanged){
+    // reset scroll only when changing screens (avoid jank during search)
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  switch(s.screen){
+    case 'home': return renderHome();
+    case 'medicines': return renderMedicines(s);
+    case 'medicineDetail': return renderMedicineDetail(s.brandId);
+    case 'systems': return renderSystems();
+    case 'diseases': return renderDiseases(s.systemId);
+    case 'generics': return renderGenerics(s.systemId, s.diseaseId);
+    case 'brands': return renderBrands(s.systemId, s.diseaseId, s.genericId);
+    case 'brandDetail': return renderBrandDetail(s.systemId, s.diseaseId, s.genericId, s.brandId);
+    default: return renderHome();
+  }
+}
+
+/* ============ Home ============ */
+function renderHome(){
+  const offlineOK = hasAnyOfflineData();
+  const chipHTML = offlineOK
+    ? `<div class="cache-chip offline-ok">${SVG_CHECK}<span>البيانات محفوظة — يعمل دون إنترنت</span></div>`
+    : `<div class="cache-chip offline-empty"><span>لم تُنزّل البيانات بعد</span></div>`;
+
+  app.innerHTML = `
+    <div class="home-wrap">
+      <div class="brand-logo"><span class="brand-cross">+</span><span class="brand-text">PharmaNex</span></div>
+      <div class="home-center">
+        <button class="capsule-btn" onclick="goMedicines()" aria-label="الأدوية">
+          <div class="capsule"><span class="cap-half l"></span><span class="cap-half r"></span><span class="capsule-label">الأدوية</span></div>
+        </button>
+        <button class="body-btn" onclick="goSystems()" aria-label="الأجهزة">
+          <div class="body-icon">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="11" r="6.5" fill="currentColor"/>
+              <path d="M32 20 L32 38" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <path d="M32 24 L21 32" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <path d="M32 24 L43 32" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <path d="M32 38 L23 57" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <path d="M32 38 L41 57" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="btn-label">الأجهزة</div>
+        </button>
+      </div>
+      <div class="cache-info">
+        ${chipHTML}
+        <a href="${TG_URL}" target="_blank" rel="noopener noreferrer" class="tg-btn" aria-label="تيليجرام فارماء حاشي">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.944 4.668a1.5 1.5 0 0 0-1.62-.255L3.35 11.01a1.5 1.5 0 0 0 .12 2.84l4.12 1.33 1.57 5.02a1.5 1.5 0 0 0 2.57.58l2.31-2.54 4.27 3.13a1.5 1.5 0 0 0 2.36-.92l2.6-13.5a1.5 1.5 0 0 0-.61-1.57zM9.45 14.37l8.58-5.72-6.64 7.34-.25 3.12-1.26-4.04-2.83-.91 2.4-.77z"/></svg>
+          <span>تيليجرام</span>
+        </a>
+        <div style="margin-top:2px;">دليل الأدوية الصيدلاني</div>
+      </div>
+    </div>`;
+}
+function goMedicines(){ navigate({ screen:'medicines', search:'' }); }
+function goSystems(){ navigate({ screen:'systems' }); }
+
+/* ============ Medicines screen ============ */
+let _searchTimer = null;
+function renderMedicines(state){
+  const initialSearch = (state && state.search) ? state.search : '';
+  const dlClass = 'hdr-dl' + (hasMedsCache() ? ' has-data' : '');
+  const dlIcon  = hasMedsCache() ? SVG_REFRESH : SVG_DOWNLOAD;
+  const dlTitle = hasMedsCache() ? 'تحديث بيانات الأدوية' : 'تنزيل بيانات الأدوية';
+  const tsInfo = lastMedsTs ? `<div class="breadcrumb" style="margin-top:4px;">آخر تنزيل: ${formatTs(lastMedsTs)}</div>` : '';
+  app.innerHTML = `
+    <div class="page-header">
+      <div class="hdr-top">
+        <button class="hdr-back" onclick="goBack()" aria-label="رجوع">${SVG_BACK}</button>
+        <h2 class="hdr-title">الأدوية</h2>
+        <button class="${dlClass}" id="dlMedsBtn" title="${dlTitle}" aria-label="${dlTitle}">${dlIcon}</button>
+      </div>
+      <div class="search-box">
+        ${SVG_SEARCH}
+        <input id="medSearch" type="search" autocomplete="off" spellcheck="false" value="${esc(initialSearch)}" placeholder="ابحث بالاسم التجاري أو العلمي أو الوكيل…">
+        <button class="clear-btn ${initialSearch ? 'show' : ''}" id="clearSearchBtn" onclick="clearSearch()" aria-label="مسح">✕</button>
+      </div>
+      ${tsInfo}
+    </div>
+    <div class="content" id="medListBody"></div>`;
+
+  const dlBtn = document.getElementById('dlMedsBtn');
+  if(dlBtn) dlBtn.addEventListener('click', ()=> handleDownloadMeds(dlBtn));
+  renderMedList(initialSearch);
+  const inp = document.getElementById('medSearch');
+  if(inp) inp.addEventListener('input', (e)=>{
+    const q = e.target.value;
+    const cb = document.getElementById('clearSearchBtn');
+    if(cb) cb.classList.toggle('show', q.length > 0);
+    // debounce - يقلل الضغط على الـ main thread
+    clearTimeout(_searchTimer);
+    _searchTimer = setTimeout(()=>{
+      const st = history.state;
+      if(st && st.screen==='medicines'){
+        history.replaceState({...st, search:q}, '');
+        renderMedList(q);
+      }
+    }, 120);
   });
 }
 
-async function init(){
-  try {
-    safeReplaceState({ name:'home' });
-    bindEvents();
-    startDust();
-  } catch(e){
-    console.error('init error:', e);
+function renderMedList(query){
+  const q = (query || '').trim().toLowerCase();
+  const list = !q ? ALL_MEDS : ALL_MEDS.filter(m =>
+    [m.brandName, m.genericNameFull, m.genericName, m.agent, m.dosageForm].filter(Boolean).join(' ').toLowerCase().includes(q));
+  const body = document.getElementById('medListBody');
+  if(!body) return;
+  if(!ALL_MEDS.length){
+    body.innerHTML = `
+      <div class="empty-state">
+        <span class="big-icon">📥</span>
+        لا توجد بيانات محمّلة.<br>اضغط زر التنزيل أعلى الشاشة.
+        <br><button class="dl-cta" onclick="document.getElementById('dlMedsBtn').click()">${SVG_DOWNLOAD} تنزيل البيانات الآن</button>
+      </div>`;
+    return;
   }
-  try {
-    await checkUpdates();
-  } catch(e){
-    console.error('checkUpdates error:', e);
+  if(!list.length){ body.innerHTML = `<div class="empty-state">لا توجد نتائج مطابقة لبحثك.</div>`; return; }
+  // DocumentFragment — أسرع بكثير للقوائم الكبيرة
+  const frag = document.createDocumentFragment();
+  for(const m of list){
+    const srcLabel = m.source === 'drugs' ? 'Pharma' : 'PharmaNex';
+    const card = document.createElement('div');
+    card.className = 'med-card';
+    card.innerHTML = `
+      <span class="med-source">${srcLabel}</span>
+      <div class="med-title">${esc(m.brandName)}</div>
+      <div class="med-badges">
+        ${m.packageClean ? `<span class="med-badge">📦 ${esc(m.packageClean)}</span>` : ''}
+        ${m.dosageForm   ? `<span class="med-badge">💊 ${esc(m.dosageForm)}</span>`   : ''}
+      </div>
+      ${m.genericNameFull ? `<div class="med-row">${SVG_FLASK}<span>${esc(m.genericNameFull)}</span></div>` : ''}
+      ${m.agent ? `<div class="med-row agent">${SVG_BUILDING}<span>${esc(m.agent)}</span></div>` : ''}
+    `;
+    card.addEventListener('click', ()=> openMedicineDetail(m.brandId), { passive: true });
+    frag.appendChild(card);
   }
+  body.replaceChildren(frag);
 }
 
-window.addEventListener('error', function(ev){
-  console.error('Global error:', ev.message);
-});
-window.addEventListener('unhandledrejection', function(ev){
-  console.error('Unhandled promise rejection:', ev.reason);
-});
-
-if(document.readyState === 'loading'){
-  document.addEventListener('DOMContentLoaded', init);
-}else{
-  init();
+function clearSearch(){
+  const inp = document.getElementById('medSearch'); if(!inp) return;
+  inp.value=''; inp.dispatchEvent(new Event('input',{bubbles:true})); inp.focus();
 }
+function openMedicineDetail(brandId){ navigate({ screen:'medicineDetail', brandId }); }
+
+function renderMedicineDetail(brandId){
+  const med = MEDS_MAP.get(brandId);
+  if(!med){ app.innerHTML = `<div class="empty-state">الدواء غير موجود.</div>`; return; }
+  renderDetailPage({ title: med.brandName, subtitle: med.genericNameFull, sections: buildDetailSections(med, 'medicine') });
+}
+
+/* ============ Systems screen ============ */
+function renderSystems(){
+  const dlClass = 'hdr-dl' + (hasSystemsCache() ? ' has-data' : '');
+  const dlIcon  = hasSystemsCache() ? SVG_REFRESH : SVG_DOWNLOAD;
+  const dlTitle = hasSystemsCache() ? 'تحديث بيانات الأجهزة' : 'تنزيل بيانات الأجهزة';
+  const tsInfo = lastSystemsTs ? `<div class="breadcrumb" style="margin-top:4px;">آخر تنزيل: ${formatTs(lastSystemsTs)}</div>` : '';
+  const systems = systemsData.systems.map(s => ({ id:s.id, name:s.name, icon: systemIcons[s.id] || '🏥' }));
+
+  app.innerHTML = `
+    <div class="page-header">
+      <div class="hdr-top">
+        <button class="hdr-back" onclick="goBack()" aria-label="رجوع">${SVG_BACK}</button>
+        <h2 class="hdr-title">الأجهزة</h2>
+        <button class="${dlClass}" id="dlSysBtn" title="${dlTitle}" aria-label="${dlTitle}">${dlIcon}</button>
+      </div>
+      <div class="breadcrumb">الرئيسية / الأجهزة</div>
+      ${tsInfo}
+    </div>
+    <div class="content">
+      ${systems.length ? `<div class="grid">${systems.map(s => `
+        <div class="grid-card" onclick="openSystem('${esc(s.id)}')">
+          <div class="grid-icon">${s.icon}</div>
+          <div class="grid-title">${esc(s.name)}</div>
+        </div>`).join('')}</div>` : `
+        <div class="empty-state">
+          <span class="big-icon">📥</span>
+          لا توجد بيانات أجهزة محمّلة.<br>
+          <button class="dl-cta" onclick="document.getElementById('dlSysBtn').click()">${SVG_DOWNLOAD} تنزيل البيانات الآن</button>
+        </div>`}
+    </div>`;
+  const dlBtn = document.getElementById('dlSysBtn');
+  if(dlBtn) dlBtn.addEventListener('click', ()=> handleDownloadSystems(dlBtn));
+}
+
+/* ============ Hierarchical path ============ */
+function openSystem(systemId){ navigate({ screen:'diseases', systemId }); }
+function renderDiseases(systemId){
+  const sys = systemsData.systems.find(s => s.id === systemId);
+  if(!sys){ app.innerHTML = '<div class="empty-state">غير موجود.</div>'; return; }
+  const diseases = sys.diseases || [];
+  app.innerHTML = `
+    <div class="page-header">
+      <div class="hdr-top">
+        <button class="hdr-back" onclick="goBack()" aria-label="رجوع">${SVG_BACK}</button>
+        <h2 class="hdr-title">${esc(sys.name)}</h2>
+      </div>
+      <div class="breadcrumb">الأجهزة / ${esc(sys.name)}</div>
+    </div>
+    <div class="content">
+      ${diseases.length ? `<div class="grid">${diseases.map(d => `
+        <div class="grid-card" onclick="openDisease('${esc(systemId)}','${esc(d.id)}')">
+          <div class="grid-icon">📋</div>
+          <div class="grid-title">${esc(d.name)}</div>
+        </div>`).join('')}</div>` : `<div class="empty-state">لا توجد أمراض مسجلة.</div>`}
+    </div>`;
+}
+function openDisease(systemId, diseaseId){ navigate({ screen:'generics', systemId, diseaseId }); }
+function renderGenerics(systemId, diseaseId){
+  const sys = systemsData.systems.find(s => s.id === systemId);
+  const dis = sys && sys.diseases ? sys.diseases.find(d => d.id === diseaseId) : null;
+  if(!dis){ app.innerHTML = '<div class="empty-state">غير موجود.</div>'; return; }
+  const generics = dis.generics || [];
+  app.innerHTML = `
+    <div class="page-header">
+      <div class="hdr-top">
+        <button class="hdr-back" onclick="goBack()" aria-label="رجوع">${SVG_BACK}</button>
+        <h2 class="hdr-title">الأسماء العلمية</h2>
+      </div>
+      <div class="breadcrumb">${esc(sys.name)} / ${esc(dis.name)}</div>
+    </div>
+    <div class="content">
+      ${generics.length ? `<div class="grid">${generics.map(g => `
+        <div class="grid-card" onclick="openGeneric('${esc(systemId)}','${esc(diseaseId)}','${esc(g.id)}')">
+          <div class="grid-icon">🧪</div>
+          <div class="grid-title ltr">${esc(g.name)}</div>
+        </div>`).join('')}</div>` : `<div class="empty-state">لا توجد أسماء علمية مسجلة.</div>`}
+    </div>`;
+}
+function openGeneric(systemId, diseaseId, genericId){ navigate({ screen:'brands', systemId, diseaseId, genericId }); }
+function renderBrands(systemId, diseaseId, genericId){
+  const sys = systemsData.systems.find(s => s.id === systemId);
+  const dis = sys && sys.diseases ? sys.diseases.find(d => d.id === diseaseId) : null;
+  const gen = dis && dis.generics ? dis.generics.find(g => g.id === genericId) : null;
+  if(!gen){ app.innerHTML = '<div class="empty-state">غير موجود.</div>'; return; }
+  const brands = gen.brands || [];
+  app.innerHTML = `
+    <div class="page-header">
+      <div class="hdr-top">
+        <button class="hdr-back" onclick="goBack()" aria-label="رجوع">${SVG_BACK}</button>
+        <h2 class="hdr-title">الأسماء التجارية</h2>
+      </div>
+      <div class="breadcrumb">${esc(dis.name)} / ${esc(gen.name)}</div>
+    </div>
+    <div class="content">
+      ${brands.length ? `<div class="grid">${brands.map(b => {
+        const bi = (b.details && b.details.brand_info) || {};
+        return `<div class="grid-card" onclick="openBrandDetail('${esc(systemId)}','${esc(diseaseId)}','${esc(genericId)}','${esc(b.id)}')">
+          <div class="grid-icon">💊</div>
+          <div class="grid-title">${esc(bi.brand_name || b.id)}</div>
+        </div>`;
+      }).join('')}</div>` : `<div class="empty-state">لا توجد أسماء تجارية مسجلة.</div>`}
+    </div>`;
+}
+function openBrandDetail(systemId, diseaseId, genericId, brandId){ navigate({ screen:'brandDetail', systemId, diseaseId, genericId, brandId }); }
+function renderBrandDetail(systemId, diseaseId, genericId, brandId){
+  const med = MEDS_MAP.get('sys_' + brandId);
+  if(!med){ app.innerHTML = '<div class="empty-state">غير موجود.</div>'; return; }
+  renderDetailPage({ title: med.brandName, subtitle: med.genericNameFull, sections: buildDetailSections(med, 'brand') });
+}
+
+/* ============ Detail cards ============ */
+function buildDetailSections(med, order){
+  const tradeCard = {
+    title: 'الاسم التجاري والعبوة والشكل الدوائي',
+    body: `<div class="row-block"><span class="label">الاسم التجاري:</span><strong>${esc(med.brandName)}</strong></div>` +
+      (med.packageClean ? `<div class="row-block"><span class="label">العبوة:</span>${esc(med.packageClean)}</div>` : '') +
+      (med.dosageForm   ? `<div class="row-block"><span class="label">الشكل الدوائي:</span>${esc(med.dosageForm)}</div>` : '')
+  };
+  const sciCard   = { title:'الاسم العلمي', body:`<div class="en-line">${esc(med.genericNameFull)}</div>` };
+  const agentCard = { title:'الوكيل',       body:`<div><strong>${esc(med.agent || 'غير محدد')}</strong></div>` };
+  const mechCard   = { title:'آلية العمل',       body: esc(med.mechanism || 'غير متوفر') };
+  const usesCard   = { title:'الاستخدام',         body: esc(med.indications || 'غير متوفر') };
+  const sideCard   = { title:'الآثار الجانبية',    body: esc(med.sideEffects || 'غير متوفر') };
+  const contraCard = { title:'موانع الاستخدام',    body: esc(med.contraindications || 'غير متوفر') };
+  if(order === 'brand') return [sciCard, tradeCard, agentCard, mechCard, usesCard, sideCard, contraCard];
+  return [tradeCard, sciCard, agentCard, mechCard, usesCard, sideCard, contraCard];
+}
+function renderDetailPage({ title, subtitle, sections }){
+  app.innerHTML = `
+    <div class="page-header">
+      <div class="hdr-top">
+        <button class="hdr-back" onclick="goBack()" aria-label="رجوع">${SVG_BACK}</button>
+        <h2 class="hdr-title">${esc(title)}</h2>
+      </div>
+      <div class="breadcrumb">${esc(subtitle)}</div>
+    </div>
+    <div class="content">
+      ${sections.map((s,i)=>`
+        <div class="detail-card">
+          <div class="dc-head"><div class="dc-num">${i+1}</div><div class="dc-title">${esc(s.title)}</div></div>
+          <div class="dc-body">${s.body}</div>
+        </div>`).join('')}
+    </div>`;
+}
+
+/* ============ Start ============ */
+function init(){
+  loadCaches();
+  rebuildAllMeds();
+  history.replaceState({ screen:'home' }, '');
+  renderState({ screen:'home' }, true);
+}
+init();
 </script>
 </body>
 </html>
